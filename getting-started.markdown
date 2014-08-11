@@ -66,13 +66,56 @@ public class InstanceOfFilter<I, O> extends ConsumerStage<I> {
 ```
 
 ## Implementing an Analysis
+The implementation of an analysis is divided into its configuration and its execution.
 
-TODO
+### Configuring an Analysis
+When writing an own analysis, i.e., a set of connected stages, you should inherit from `Configuration` to save you some work.
+A configuration creates and connects the stages you want to execute.
 
-### Writing an Analysis
-When writing an own analysis, i.e., a set of connected stages, you should inherit from `Analysis` to save you some work.
+Consider the following example configuration `RecordReaderConfiguration`. It represents a configuration for an analysis that reads monitoring records from a directory and collects them in a list.
 
-TODO
+The `buildConfiguration()` method builds a producer stage and adds it to the corresponding `Configuration`'s stage list (here: by using the `finiteProducerStages` list). A description of the available stage lists can be found in the code as JavaDoc.
+
+**It is important to choose the right stage list. Otherwise the analysis does not terminate as expected.**
+
+In the example, two stages are created and connected, namely an instance of `Dir2RecordsFilter` and `CollectorSink`.
+
+```java
+public class RecordReaderConfiguration extends Configuration {
+
+	private final List<IMonitoringRecord> elementCollection = new LinkedList<IMonitoringRecord>();
+
+	public void buildConfiguration() {
+		StageWithPort producerPipeline = this.buildProducerPipeline();
+		this.getFiniteProducerStages().add(producerPipeline);
+	}
+
+	private StageWithPort buildProducerPipeline() {
+		ClassNameRegistryRepository classNameRegistryRepository = new ClassNameRegistryRepository();
+		// create stages
+		Dir2RecordsFilter dir2RecordsFilter = new Dir2RecordsFilter(classNameRegistryRepository);
+		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
+
+		final Pipeline<Dir2RecordsFilter, CollectorSink<IMonitoringRecord>> pipeline = new Pipeline<Dir2RecordsFilter, CollectorSink<IMonitoringRecord>>();
+		pipeline.setFirstStage(dir2RecordsFilter);
+		pipeline.setLastStage(collector);
+
+		SingleElementPipe.connect(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
+
+		dir2RecordsFilter.getInputPort().setPipe(new SpScPipe<File>(1));
+		dir2RecordsFilter.getInputPort().getPipe().add(new File("src/test/data/bookstore-logs"));
+
+		return pipeline;
+	}
+
+	public List<IMonitoringRecord> getElementCollection() {
+		return this.elementCollection;
+	}
+
+}
+```
+
+
 
 ### Executing an Analysis
 The following snippet shows the default code for creating and executing an own analysis:
@@ -84,5 +127,3 @@ The following snippet shows the default code for creating and executing an own a
 	analysis.init();
 	analysis.start();
 ```
-
-TODO

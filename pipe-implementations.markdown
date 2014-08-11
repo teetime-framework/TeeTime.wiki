@@ -20,4 +20,4 @@ While the former is faster than the latter, the latter can buffer more than one 
 
 We provide the pipe implementation `SpSc` to connect two stages executed within two different threads.
 Although this implementation is slower than the unsynchronized versions above, it utilizes the latest insights of inter-thread synchronization and thus reduces the overhead to a minimum.
-For example, this implementation is lock-free, cache-aware, and reading an element does not cost any overhead.
+For example, this implementation is lock-free, cache-aware, and reading an element does not cost any overhead on x86 processor architectures.

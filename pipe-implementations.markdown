@@ -15,6 +15,7 @@ TODO
 ## Available Pipe Implementations
 
 |Implementation|intra/inter|unbuffered/fixed-buffered/growable-buffered|ordered/unordered|
+| -------- | -------- | -------- | -------- |
 |`SingleElementPipe`|i|b|o|
 |`OrderedGrowableArrayPipe`|i|b|o|
 |`SpSc`|i|b|o|

@@ -2,6 +2,8 @@
 TODO
 
 ## Writing a stage/filter
+
+### What Base Class Should I Extend?
 When writing an own stage, you should know a few abstract classes that could save you some work.
 
 If you want to write a stage that always needs to consume elements from its input ports to make progress, inherit from `ConsumerStage`.
@@ -16,6 +18,49 @@ Example producer stages are `Clock` and `TCPReader`.
 
 If you want to write a stage that should have neither a pre-initialized semantics nor any default input and output ports, inherit from `AbstractStage`.
 An example stage is the `Merger`.
+
+### What Code Shall I Write?
+You only need to implement the logics your stage should represent in the `execute()` method.
+If you need an input or an output port, declare it as class attribute.
+If your stage should have an internal state, follow this [instructions](writing-a-stage-with-a-state).
+
+```java
+public class InstanceOfFilter<I, O> extends ConsumerStage<I> {
+
+	private final OutputPort<O> outputPort = this.createOutputPort();
+
+	private Class<O> type;
+
+	public InstanceOfFilter(final Class<O> type) {
+		this.type = type;
+	}
+
+	@SuppressWarnings("unchecked")
+	@Override
+	protected void execute(final I element) {
+		if (this.type.isInstance(element)) {
+			this.send(this.outputPort, (O) element);
+		} else { // swallow up the element
+			if (this.logger.isDebugEnabled()) {
+				this.logger.info("element is not an instance of " + this.type.getName() + ", but of " + element.getClass());
+			}
+		}
+	}
+
+	public Class<O> getType() {
+		return this.type;
+	}
+
+	public void setType(final Class<O> type) {
+		this.type = type;
+	}
+
+	public OutputPort<O> getOutputPort() {
+		return this.outputPort;
+	}
+
+}
+```
 
 TODO
 

@@ -22,7 +22,7 @@ An example stage is the `Merger`.
 ### What Code Shall I Write?
 You only need to implement the logics your stage should represent in the `execute()` method.
 If you need an input or an output port, declare it as class attribute.
-If your stage should have an internal state, follow this [instructions](writing-a-stage-with-a-state).
+If your stage should have an internal state, follow these [instructions](writing-a-stage-with-a-state).
 
 For example, consider the `InstanceOfFilter` below. It relays the element from its default input port (got from its super class `ConsumerStage`) to its self-declared output port if the element is an instance of the class represented by `type`. The logics is implemented in the `execute()`method.
 ```java

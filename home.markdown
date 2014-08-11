@@ -7,4 +7,4 @@ Apache License v2
 TODO
 
 # Getting Started
-[Getting-Started Getting Started]
+[getting-started Getting Started]

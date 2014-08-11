@@ -17,8 +17,8 @@ TODO
 |Implementation|intra/inter|unbuffered/fixed-buffered/growable-buffered|ordered/unordered|
 | -------- | -------- | -------- | -------- |
 |`SingleElementPipe`|intra|unbuffered|ordered|
-|`OrderedGrowableArrayPipe`|intra|buffered|ordered|
-|`SpSc`|inter|buffered|ordered|
+|`OrderedGrowableArrayPipe`|intra|growable|ordered|
+|`SpSc`|inter|buffered|fixed|
 |...|...|...|...|
 
 We provide the pipe implementations `SingleElementPipe` and `OrderedGrowableArrayPipe` to connect two stages executed within the same thread.

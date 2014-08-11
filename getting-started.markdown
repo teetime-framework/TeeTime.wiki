@@ -1,8 +1,8 @@
 # Getting Started
 TODO
 
-1. [Writing a stage/filter](writing-a-stage)
-2. [Writing an Analysis](writing-an-analysis)
+1. [Writing a stage/filter](#writing-a-stage)
+2. [Writing an Analysis](#writing-an-analysis)
 
 ## Writing a stage/filter
 

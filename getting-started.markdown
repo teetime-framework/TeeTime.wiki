@@ -66,5 +66,21 @@ public class InstanceOfFilter<I, O> extends ConsumerStage<I> {
 }
 ```
 
-## Writing an analysis
+## Implementing an Analysis
+
+TODO
+
+### Writing an Analysis
+When writing an own analysis, i.e., a set of connected stages, you should inherit from `Analysis` to save you some work.
+
+TODO
+
+### Executing an Analysis
+The following snippet shows the default code for creating and executing an own analysis:
+```java
+	final MyAnalysis analysis = new MyAnalysis();
+	analysis.init();
+	analysis.start();
+```
+
 TODO

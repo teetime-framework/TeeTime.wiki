@@ -63,7 +63,5 @@ public class InstanceOfFilter<I, O> extends ConsumerStage<I> {
 }
 ```
 
-TODO
-
 ## Writing an analysis
 TODO

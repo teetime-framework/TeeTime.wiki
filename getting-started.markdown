@@ -27,7 +27,7 @@ If your stage should have an internal state, follow this [instructions](writing-
 ```java
 public class InstanceOfFilter<I, O> extends ConsumerStage<I> {
 
-	private final OutputPort<O> outputPort = this.createOutputPort();
+	```**private final OutputPort<O> outputPort = this.createOutputPort();**```
 
 	private Class<O> type;
 

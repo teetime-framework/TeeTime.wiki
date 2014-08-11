@@ -18,6 +18,6 @@ We provide the pipe implementations `SingleElementPipe` and `OrderedGrowableArra
 The former allows to hold only one single element, while the latter can hold an arbitrary number of elements.
 While the former is faster than the latter, the latter can buffer more than one element.
 
-We provide the pipe implementations `SpSc` to connect two stages executed within two different threads.
+We provide the pipe implementation `SpSc` to connect two stages executed within two different threads.
 Although this implementation is slower than the unsynchronized versions above, it utilizes the latest insights of inter-thread synchronization and thus reduces the overhead to a minimum.
 For example, this implementation is lock-free, cache-aware, and reading an element does not cost any overhead.

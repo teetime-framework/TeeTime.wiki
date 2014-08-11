@@ -14,7 +14,7 @@ In this way, you get a stage with a pre-initialized producer semantics.
 Moreover, you can access a default output port named `outputPort`.
 Example producer stages are `Clock` and `TCPReader`.
 
-If you want to write a stage that should have neither a pre-initialized semantics nor any input and output ports, inherit from `AbstractStage`.
+If you want to write a stage that should have neither a pre-initialized semantics nor any default input and output ports, inherit from `AbstractStage`.
 An example stage is the `Merger`.
 
 TODO

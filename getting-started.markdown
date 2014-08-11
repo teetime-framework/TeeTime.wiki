@@ -24,10 +24,11 @@ You only need to implement the logics your stage should represent in the `execut
 If you need an input or an output port, declare it as class attribute.
 If your stage should have an internal state, follow this [instructions](writing-a-stage-with-a-state).
 
+For example, consider the `InstanceOfFilter` below. It relays the element from its default input port (got from its super class `ConsumerStage`) to its self-declared output port if the element is an instance of the class represented by `type`. The logics is implemented by the `execute()`method.
 ```java
 public class InstanceOfFilter<I, O> extends ConsumerStage<I> {
 
-	```**private final OutputPort<O> outputPort = this.createOutputPort();**```
+	private final OutputPort<O> outputPort = this.createOutputPort();
 
 	private Class<O> type;
 

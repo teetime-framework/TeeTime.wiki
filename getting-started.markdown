@@ -1,10 +1,10 @@
 # Getting Started
 TODO
 
-1. [Writing a stage/filter](#writing-a-stage)
+1. [Writing a Stage/Filter](#writing-a-stage)
 2. [Writing an Analysis](#writing-an-analysis)
 
-## Writing a stage/filter
+## Writing a Stage/Filter
 
 ### What Base Class Should I Extend?
 When writing an own stage, you should know a few abstract classes that could save you some work.

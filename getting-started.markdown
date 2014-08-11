@@ -2,7 +2,7 @@
 TODO
 
 1. [Writing a Stage/Filter](#writing-a-stage)
-2. [Writing an Analysis](#writing-an-analysis)
+2. [Implementing an Analysis](#implementing-an-analysis)
 
 ## Writing a Stage/Filter
 

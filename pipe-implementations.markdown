@@ -14,6 +14,12 @@ TODO
 
 ## Available Pipe Implementations
 
+|Implementation|intra/inter|unbuffered/fixed-buffered/growable-buffered|ordered/unordered|
+|`SingleElementPipe`|i|b|o|
+|`OrderedGrowableArrayPipe`|i|b|o|
+|`SpSc`|i|b|o|
+TODO
+
 We provide the pipe implementations `SingleElementPipe` and `OrderedGrowableArrayPipe` to connect two stages executed within the same thread.
 The former allows to hold only one single element, while the latter can hold an arbitrary number of elements.
 While the former is faster than the latter, the latter can buffer more than one element.

@@ -79,9 +79,9 @@ TODO
 The following snippet shows the default code for creating and executing an own analysis:
 ```java
 	Configuration configuration = ...
+	configuration.buildConfiguration();
 
-	final Analysis analysis = new Analysis();
-	analysis.setConfiguration(configuration);
+	final Analysis analysis = new Analysis(configuration);
 	analysis.init();
 	analysis.start();
 ```

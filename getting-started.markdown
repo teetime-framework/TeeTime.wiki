@@ -95,17 +95,13 @@ public class RecordReaderConfiguration extends Configuration {
 		// create stages
 		Dir2RecordsFilter dir2RecordsFilter = new Dir2RecordsFilter(classNameRegistryRepository);
 		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
-
-		final Pipeline<Dir2RecordsFilter, CollectorSink<IMonitoringRecord>> pipeline = new Pipeline<Dir2RecordsFilter, CollectorSink<IMonitoringRecord>>();
-		pipeline.setFirstStage(dir2RecordsFilter);
-		pipeline.setLastStage(collector);
-
+		// connect stages
 		SingleElementPipe.connect(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
-
+		// fill first stage
 		dir2RecordsFilter.getInputPort().setPipe(new SpScPipe<File>(1));
 		dir2RecordsFilter.getInputPort().getPipe().add(new File("src/test/data/bookstore-logs"));
 
-		return pipeline;
+		return dir2RecordsFilter;
 	}
 
 	public List<IMonitoringRecord> getElementCollection() {
@@ -120,7 +116,7 @@ public class RecordReaderConfiguration extends Configuration {
 ### Executing an Analysis
 The following snippet shows the default code for creating and executing an own analysis:
 ```java
-	Configuration configuration = ...
+	Configuration configuration = ... // e.g., new RecordReaderConfiguration();
 	configuration.buildConfiguration();
 
 	final Analysis analysis = new Analysis(configuration);

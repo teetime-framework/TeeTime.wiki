@@ -6,7 +6,7 @@ In the following, you find a table containing the characteristics of each availa
 
 ## Available Pipe Implementations
 
-|Implementation|intra/inter|unbuffered/fixed-buffered/growable-buffered|ordered/unordered|
+|Implementation|Intra/inter|Unbuffered/fixed-buffered/growable-buffered|Ordered/unordered|
 | -------- | -------- | -------- | -------- |
 |`SingleElementPipe`|intra|unbuffered|ordered|
 |`OrderedGrowableArrayPipe`|intra|growable|ordered|

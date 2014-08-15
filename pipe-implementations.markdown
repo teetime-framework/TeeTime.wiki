@@ -1,4 +1,6 @@
 # Pipe Implementations
+We provide several implementations of a pipe to enable you building an analysis that is correct w.r.t. concurrency issues and that is as fast as possible.
+
 
 ## Intra-Thread Pipe vs. Inter-Thread Pipe
 

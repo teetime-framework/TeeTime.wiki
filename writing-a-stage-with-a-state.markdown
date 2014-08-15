@@ -8,5 +8,6 @@ Here, the `Counter` holds a counter variable.
 
 ## How to Define a State?
 A state is represented by one or more class attributes and corresponding getter and setter methods within the stage.
+**Note** Each state attribute must be implemented in a thread-safe way.
 
 TODO add code of the `Counter` stage

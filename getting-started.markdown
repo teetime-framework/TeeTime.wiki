@@ -21,6 +21,9 @@ Example producer stages are `Clock` and `TCPReader`.
 Inherit from `AbstractStage`, if you want to write a stage that should have neither a pre-initialized semantics nor any default input and output ports.
 An example stage is the `Merger`.
 
+*Note* Since the `AbstractStage` has no pre-initialized semantics, you are responsible to define when the stage is reschedulable.
+For more information, refer to `AbstractStage.setReschedulable`.
+
 ### What Code Shall I Write?
 You only need to implement the logics your stage should represent in the `execute()` method.
 If you need an input or an output port, declare it as class attribute by using the `createInputPort()` and `createOutputPort()` methods.

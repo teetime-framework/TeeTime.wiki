@@ -9,7 +9,7 @@ A pipe must conform to the interface `IPipe` that defines methods for handling t
 > An **element** is the entity that is consumed and processed from one stage and sent to another stage.
 
 > A **signal** is triggered from the first stage in the analysis and passed through all other ones.
-> For example, when starting an analysis, a *start signal* is triggered so that each stage can initialize itself before beginning to consume input and produce output elements.
+> For example, when starting an analysis, a *start signal* is triggered so that each stage can initialize itself before beginning to consume input and to produce output elements.
 
 To save you some work, we provide an `AbstractPipe` that already implements a few methods.
 

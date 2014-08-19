@@ -5,7 +5,7 @@ If the pipe implementations we provide (see [available pipe implementations](pip
 You only need to implement a pipe and a corresponding pipe factory.
 
 ## Implementing a Pipe
-A pipe must conform to the interface `IPipe` that defines methods for adding/removing elements and for sending/receiving signals (e.g, *analysis has started* and *analysis has finished*).
+A pipe must conform to the interface `IPipe` that defines methods for adding/removing elements and for sending/receiving signals (e.g, `analysis has started` and `analysis has finished`).
 To save you some work, we provide an `AbstractPipe` that already implements a few methods.
 
 

@@ -5,7 +5,12 @@ If the pipe implementations we provide (see [available pipe implementations](pip
 You only need to implement a pipe and a corresponding pipe factory.
 
 ## Implementing a Pipe
-A pipe must conform to the interface `IPipe` that defines methods for adding/removing elements and for sending/receiving signals (e.g, `analysis has started` and `analysis has finished`).
+A pipe must conform to the interface `IPipe` that defines methods for handling two distinct entities: elements and signals.
+> An element is the entity that is consumed and processed from one stage and sent to another stage.
+
+> A signal is triggered from the first stage in the analysis and passed through all other ones.
+> For example, when starting an analysis, a *start signal* is triggered so that each stage can initialize itself before beginning to consume input and produce output elements.
+
 To save you some work, we provide an `AbstractPipe` that already implements a few methods.
 
 

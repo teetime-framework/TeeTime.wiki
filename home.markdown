@@ -9,10 +9,8 @@ TODO
 [Getting Started](getting-started)
 
 # Implementing your own Analysis
-[xxx](Implementing-your-own-Analysis)
+[Implementing your own Analysis](Implementing-your-own-Analysis)
 
-# Writing your own Stage
-[Writing your own Stage](Writing-your-own-Stage)
-
-# Writing your own Pipe
-[Writing your own Pipe](Writing-your-own-Pipe)
+# Extending the Framework
+- [Writing your own Stage](Writing-your-own-Stage)
+- [Writing your own Pipe](Writing-your-own-Pipe)

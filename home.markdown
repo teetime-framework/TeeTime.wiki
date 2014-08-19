@@ -7,3 +7,9 @@ TODO
 
 # Getting Started
 [Getting Started](getting-started)
+
+# Writing your own Stage
+[Writing your own Stage](Writing-your-own-Stage)
+
+# Writing your own Pipe
+[Writing your own Pipe](Writing-your-own-Pipe)

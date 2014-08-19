@@ -5,7 +5,12 @@ If the pipe implementations we provide (see [available pipe implementations](pip
 You only need to implement a pipe and a corresponding pipe factory.
 
 ## Implementing a Pipe
-A pipe needs to conform to the interface `IPipe`. However, we provide an `AbstractPipe` to save you some work.
+A pipe must conform to the interface `IPipe` that defines methods for adding/removing elements and for sending/receiving signals (e.g, 'analysis has started' and 'analysis has finished').
+To save you some work, we provide an `AbstractPipe` that already implements a few methods.
+
+
+For example, consider the `SingleElementPipe` below that can store one single element at a time.
+It extends `AbstractPipe` and provides the implementation to add and remove an element.
 
 ```java
 public class SingleElementPipe<T> extends AbstractPipe<T> {

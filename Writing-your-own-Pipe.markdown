@@ -10,12 +10,11 @@ A pipe must conform to the interface `IPipe` that defines methods for handling t
 
 > A **signal** is triggered from the first stage in the analysis and passed through all other ones.
 > For example, when starting an analysis, a *start signal* is triggered so that each stage can initialize itself before beginning to consume input and to produce output elements.
-
 To save you some work, we provide an `AbstractPipe` that already implements a few methods.
 
-
-For example, consider the `SingleElementPipe` below that can store one single element at a time.
-It extends `AbstractPipe` and provides the implementation to add and remove an element.
+Below, we sketch the implementation of `SingleElementPipe` that can store one single element at a time.
+It extends `AbstractPipe` and provides the implementation to add and remove one element.
+Moreover, it offers an implementation to react on signals.
 
 ```java
 public class SingleElementPipe<T> extends AbstractPipe<T> {

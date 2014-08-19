@@ -8,6 +8,9 @@ TODO
 # Getting Started
 [Getting Started](getting-started)
 
+# Implementing your own Analysis
+[xxx](Implementing-your-own-Analysis)
+
 # Writing your own Stage
 [Writing your own Stage](Writing-your-own-Stage)
 

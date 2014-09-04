@@ -11,7 +11,7 @@ The `buildConfiguration()` method builds a producer stage and adds it to the cor
 
 **It is important to choose the right stage list. Otherwise the analysis does not terminate as expected.**
 
-In the example, two stages are created and connected, namely an instance of `Dir2RecordsFilter` and `CollectorSink`. There are a few pipe implementation that you can use to connect stages. However, there is always exactly one optimal implementation for each concrete case. Here, we use the `SingleElementPipe` implementation. For more information about the different pipe implementations, refer to [Pipe Implementations](pipe-implementations).
+In the example, we create two stages, namely an instance of `Dir2RecordsFilter` and `CollectorSink`. We then use the `PipeFactory` singleton instance to connect them with each other. It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
 
 ```java
 public class RecordReaderConfiguration extends Configuration {
@@ -62,5 +62,6 @@ The following snippet shows the default code for creating and executing an own a
 
 	final Analysis analysis = new Analysis(configuration);
 	analysis.init();
-	analysis.start();
+	Collection<Pair<Thread, Throwable>> exceptions = analysis.start();
+	// exceptions.size() != 0 if an exception occurs
 ```

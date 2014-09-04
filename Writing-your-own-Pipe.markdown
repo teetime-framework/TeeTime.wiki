@@ -124,7 +124,7 @@ IPipe pipe = pipeFactory.create(INTRA, ARBITRARY, false, 1);
 The first line shows a direct instantiation of a particular pipe implementation whose semantics is not obivious.
 It could be thread-safe or thread-unsafe;
 it could be ordered like a queue or like a stack;
-perhaps it could only contain one single element which would lead the order question ad absurdum.
+perhaps it could only contain one single element at a time which would lead the order question ad absurdum.
 
 Thus, we follow another pipe construction approach that focus on the qualitative questions we have just asked ourselves for the `SpScPipe` implementation.
 Consider the second line of the example above.

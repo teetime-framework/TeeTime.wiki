@@ -69,3 +69,4 @@ The following snippet shows the default code for creating and executing an own a
 	Collection<Pair<Thread, Throwable>> exceptions = analysis.start();
 	// exceptions.size() != 0 if an exception occurs
 ```
+The `start` method of an `Analysis` returns an empty list if the analysis has finished successfully. Otherwise it returns a non-empty list containing the thrown exception of each thread that has terminated unexpectedly.

@@ -68,7 +68,7 @@ public class SingleElementPipe<T> extends AbstractPipe<T> {
 
 ## Implementing a Pipe Factory
 
-### What Base Interface Should We Implement?
+### What Base Interface Should I Implement?
 
 A new pipe factory needs to implement the interface `IPipeFactory` that describes
 - how to create the particular pipe implementation and
@@ -114,7 +114,7 @@ teetime.variant.methodcallWithPorts.framework.core.pipe.UnorderedGrowablePipeFac
 teetime.variant.methodcallWithPorts.framework.core.pipe.SpScPipeFactory
 ```
 
-### Why Do We Need to Provide a Pipe Factory?
+### Why Do I Need to Provide a Pipe Factory?
 A pipe factory allows the framework user to define only the requirements on the pipe he or she wants to create.
 Consider the following two pipe construction:
 ```java

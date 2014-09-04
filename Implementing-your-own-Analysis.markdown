@@ -17,24 +17,32 @@ In the example, two stages are created and connected, namely an instance of `Dir
 public class RecordReaderConfiguration extends Configuration {
 
 	private final List<IMonitoringRecord> elementCollection = new LinkedList<IMonitoringRecord>();
+	private final PipeFactory pipeFactory = PipeFactory.INSTANCE;
 
 	public void buildConfiguration() {
-		StageWithPort producerPipeline = this.buildProducerPipeline();
+		HeadPipeline<?, ?> producerPipeline = this.buildProducerPipeline();
 		this.getFiniteProducerStages().add(producerPipeline);
 	}
 
-	private StageWithPort buildProducerPipeline() {
+	private HeadPipeline<?, ?> buildProducerPipeline() {
 		ClassNameRegistryRepository classNameRegistryRepository = new ClassNameRegistryRepository();
+		File logDir = new File("src/test/data/bookstore-logs");
 		// create stages
+		InitialElementProducer<File> initialElementProducer = new InitialElementProducer<File>(logDir);
 		Dir2RecordsFilter dir2RecordsFilter = new Dir2RecordsFilter(classNameRegistryRepository);
 		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
-		// connect stages
-		SingleElementPipe.connect(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
-		// fill first stage
-		dir2RecordsFilter.getInputPort().setPipe(new SpScPipe<File>(1));
-		dir2RecordsFilter.getInputPort().getPipe().add(new File("src/test/data/bookstore-logs"));
 
-		return dir2RecordsFilter;
+		final HeadPipeline<InitialElementProducer<File>, CollectorSink<IMonitoringRecord>> pipeline = new HeadPipeline<InitialElementProducer<File>, CollectorSink<IMonitoringRecord>>();
+		pipeline.setFirstStage(initialElementProducer);
+		pipeline.setLastStage(collector);
+
+		this.pipeFactory.create(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false, 1)
+				.connectPorts(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
+
+		this.pipeFactory.create(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false, 1)
+				.connectPorts(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
+
+		return pipeline;
 	}
 
 	public List<IMonitoringRecord> getElementCollection() {

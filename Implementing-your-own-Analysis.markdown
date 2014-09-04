@@ -11,7 +11,11 @@ The `buildConfiguration()` method builds a producer stage and adds it to the cor
 
 **It is important to choose the right stage list. Otherwise the analysis does not terminate as expected.**
 
-In the example, we create two stages, namely an instance of `Dir2RecordsFilter` and `CollectorSink`. We then use the `PipeFactory` singleton instance to connect them with each other. It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
+In the example, we create three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
+We then use the `PipeFactory` singleton instance to connect them with each other. 
+It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
+
+Here, we require that both pipes should be used only within the same thread (`INTRA`), may have an arbitrary sort behavior (`ARBITRARY`), need not to be dynamically growable in size, and should have an initial size of 1.
 
 ```java
 public class RecordReaderConfiguration extends Configuration {

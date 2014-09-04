@@ -67,34 +67,40 @@ public class SingleElementPipe<T> extends AbstractPipe<T> {
 ```
 
 ## Implementing a Pipe Factory
-A pipe factory needs to conform to the interface `IPipeFactory`.
-It represents a description of 
-- how to create a particular pipe implementation and of 
+
+### What Base Interface Should We Implement?
+
+A new pipe factory needs to implement the interface `IPipeFactory` that describes
+- how to create the particular pipe implementation and
 - when to use it, i.e, in which situations.
-Below, we show an example pipe factory for the `SpScPipe`.
+Below, we show the pipe factory for the `SingleElementPipe`.
 
 ```java
-public class SpScPipeFactory implements IPipeFactory {
+public class SingleElementPipeFactory implements IPipeFactory {
 
+	/**
+	 * Hint: The capacity for this pipe implementation is ignored
+	 */
 	@Override
 	public IPipe create(final int capacity) {
-		return new SpScPipe(capacity);
+		return new SingleElementPipe();
 	}
 
 	@Override
 	public ThreadCommunication getThreadCommunication() {
-		return ThreadCommunication.INTER;
+		return ThreadCommunication.INTRA;
 	}
 
 	@Override
 	public PipeOrdering getOrdering() {
-		return PipeOrdering.QUEUE_BASED;
+		return PipeOrdering.ARBITRARY;
 	}
 
 	@Override
 	public boolean isGrowable() {
 		return false;
 	}
+
 }
 ```
 
@@ -108,5 +114,21 @@ teetime.variant.methodcallWithPorts.framework.core.pipe.UnorderedGrowablePipeFac
 teetime.variant.methodcallWithPorts.framework.core.pipe.SpScPipeFactory
 ```
 
-Thus, a pipe factory encapsulates the direct invocation of the pipes' constructors.
-In this way, the framework user only needs to define the requirements on the pipe he or she wants to create.
+### Why Do We Need to Provide a Pipe Factory?
+A pipe factory allows the framework user to define only the requirements on the pipe he or she wants to create.
+Consider the following two pipe construction:
+```java
+IPipe pipe = new SpScPipe();
+IPipe pipe = pipeFactory.create(INTRA, ARBITRARY, false, 1);
+```
+The first line shows a direct instantiation of a particular pipe implementation whose semantics is not obivious.
+It could be thread-safe or thread-unsafe;
+it could be ordered like a queue or like a stack;
+perhaps it could only contain one single element which would lead the order question ad absurdum.
+
+Thus, we follow another pipe construction approach that focus on the qualitative questions we have just asked ourselves for the `SpScPipe` implementation.
+Consider the second line of the example above.
+We now do not instantiate a particular pipe implementation, but invoke the `create` method of the `PipeFactory` singleton instance.
+We pass the requirements we have on our desired pipe to it and get an instance of a registered pipe implementation that conforms to these requirements.
+Sure, we now do not know what pipe implementation is chosen, but we do not even want to know it.
+We only want to get a pipe instance that implements our requirements.

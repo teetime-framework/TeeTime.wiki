@@ -68,5 +68,45 @@ public class SingleElementPipe<T> extends AbstractPipe<T> {
 
 ## Implementing a Pipe Factory
 A pipe factory needs to conform to the interface `IPipeFactory`.
+It represents a description of 
+- how to create a particular pipe implementation and of 
+- when to use it, i.e, in which situations.
+Below, we show an example pipe factory for the `SpScPipe`.
 
-TODO
+```java
+public class SpScPipeFactory implements IPipeFactory {
+
+	@Override
+	public IPipe create(final int capacity) {
+		return new SpScPipe(capacity);
+	}
+
+	@Override
+	public ThreadCommunication getThreadCommunication() {
+		return ThreadCommunication.INTER;
+	}
+
+	@Override
+	public PipeOrdering getOrdering() {
+		return PipeOrdering.QUEUE_BASED;
+	}
+
+	@Override
+	public boolean isGrowable() {
+		return false;
+	}
+}
+```
+
+If you have written a new pipe factory, you **need to register** it to the framework.
+Create a new file called `pipe-factories.conf`, add it to the classpath, and insert a new line with the pipe factory's fully qualified name.
+An example `pipe-factories.conf` is shown below.
+```
+teetime.variant.methodcallWithPorts.framework.core.pipe.SingleElementPipeFactory
+teetime.variant.methodcallWithPorts.framework.core.pipe.OrderedGrowableArrayPipeFactory
+teetime.variant.methodcallWithPorts.framework.core.pipe.UnorderedGrowablePipeFactory
+teetime.variant.methodcallWithPorts.framework.core.pipe.SpScPipeFactory
+```
+
+Thus, a pipe factory encapsulates the direct invocation of the pipes' constructors.
+In this way, the framework user only needs to define the requirements on the pipe he or she wants to create.

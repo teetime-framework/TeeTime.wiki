@@ -116,7 +116,7 @@ teetime.variant.methodcallWithPorts.framework.core.pipe.SpScPipeFactory
 
 ### Why Do I Need to Provide a Pipe Factory?
 A pipe factory allows the framework user to define only the requirements on the pipe he or she wants to create.
-Consider the following two pipe construction:
+Consider the following two pipe instantiations:
 ```java
 IPipe pipe = new SpScPipe();
 IPipe pipe = pipeFactory.create(INTRA, ARBITRARY, false, 1);

@@ -126,7 +126,7 @@ It could be thread-safe or thread-unsafe;
 it could be ordered like a queue or like a stack;
 perhaps it could only contain one single element at a time which would lead the order question ad absurdum.
 
-Thus, we follow another pipe construction approach that focus on the qualitative questions we have just asked ourselves for the `SpScPipe` implementation.
+Thus, we follow another pipe instantiation approach that focus on the qualitative questions we have just asked ourselves for the `SpScPipe` implementation.
 Consider the second line of the example above.
 We now do not instantiate a particular pipe implementation, but invoke the `create` method of the `PipeFactory` singleton instance.
 We pass the requirements we have on our desired pipe to it and get an instance of a registered pipe implementation that conforms to these requirements.

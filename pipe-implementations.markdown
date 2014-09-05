@@ -1,6 +1,6 @@
 # Pipe Implementations
 We provide several implementations of a pipe to enable you building an analysis that is correct w.r.t. concurrency issues and as fast as possible.
-Although you won't come in contact with these technical interna due to our pipe factory abstraction, we nevertheless describe them for all interested readers.
+Although you won't come in contact with these technical interna due to our [pipe factory abstraction](https://build.se.informatik.uni-kiel.de/gitlab/teetime/teetime/wikis/Writing-your-own-Pipe#why-do-i-need-to-provide-a-pipe-factory), we nevertheless describe them for all interested readers.
 In the following, you find a table containing the characteristics of each available implementation.
 
 ## Available Pipe Implementations

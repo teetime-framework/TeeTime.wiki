@@ -131,5 +131,5 @@ Consider the second line of the example above.
 We now do not instantiate a particular pipe implementation, but invoke the `create` method of the `PipeFactory` singleton instance.
 We pass the requirements we have on our desired pipe and get an instance of a registered pipe implementation that conforms to these requirements.
 
-Of course, we now do not know what pipe implementation is chosen, but to be honest we do not want to know at all.
+Of course, we now do not know anymore what pipe implementation is chosen, but to be honest we do not want to know at all.
 We only want to get a pipe instance that implements our requirements.

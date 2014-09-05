@@ -1,6 +1,9 @@
 # Introduction
 Teetime is a Pipes & Filters framework for Java.
-TODO
+- It is simple to use.
+- It is simple to extend.
+- It is quiet fast.
+- And it is concurrency-aware!
 
 # License
 [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html)

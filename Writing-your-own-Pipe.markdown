@@ -119,7 +119,7 @@ A pipe factory allows the framework user to define only the requirements on the 
 Consider the following two pipe instantiations:
 ```java
 IPipe pipe = new SpScPipe();
-IPipe pipe = PipeFactory.INSTANCE.create(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false, 1);
+IPipe pipe = PipeFactory.INSTANCE.create(ThreadCommunication.INTER, PipeOrdering.QUEUE, false, 1);
 ```
 The first line shows a direct instantiation of a particular pipe implementation whose semantics is not obivious.
 It could be thread-safe or thread-unsafe;

@@ -1,5 +1,5 @@
 1. Clone TeeTime
-2. Install JCTools from Source
+__2. Install JCTools from Source__
  2. cd submodules/JCTools
  2. ``git submodule init``
  2. ``git submodule update``

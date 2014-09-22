@@ -27,7 +27,7 @@ public class RecordReaderConfiguration extends Configuration {
 		this.buildConfiguration();
 	}
 
-	public void buildConfiguration() {
+	private void buildConfiguration() {
 		HeadStage producerPipeline = this.buildProducerPipeline();
 		this.getFiniteProducerStages().add(producerPipeline);
 	}
@@ -41,11 +41,11 @@ public class RecordReaderConfiguration extends Configuration {
 		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
 
 		// connect stages
-		this.pipeFactory.create(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false, 1)
-				.connectPorts(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
+		this.pipeFactory.getPipeFactory(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false)
+				.create(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort(), 1);
 
-		this.pipeFactory.create(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false, 1)
-				.connectPorts(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
+		this.pipeFactory.getPipeFactory(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false)
+				.create(dir2RecordsFilter.getOutputPort(), collector.getInputPort(), 1);
 
 		return initialElementProducer;
 	}

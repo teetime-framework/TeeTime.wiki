@@ -23,12 +23,16 @@ public class RecordReaderConfiguration extends Configuration {
 	private final List<IMonitoringRecord> elementCollection = new LinkedList<IMonitoringRecord>();
 	private final PipeFactory pipeFactory = PipeFactory.INSTANCE;
 
+	public RecordReaderConfiguration() {
+		this.buildConfiguration();
+	}
+
 	public void buildConfiguration() {
-		HeadPipeline<?, ?> producerPipeline = this.buildProducerPipeline();
+		HeadPipeline producerPipeline = this.buildProducerPipeline();
 		this.getFiniteProducerStages().add(producerPipeline);
 	}
 
-	private HeadPipeline<?, ?> buildProducerPipeline() {
+	private HeadStage buildProducerPipeline() {
 		ClassNameRegistryRepository classNameRegistryRepository = new ClassNameRegistryRepository();
 		File logDir = new File("src/test/data/bookstore-logs");
 		// create stages
@@ -36,17 +40,14 @@ public class RecordReaderConfiguration extends Configuration {
 		Dir2RecordsFilter dir2RecordsFilter = new Dir2RecordsFilter(classNameRegistryRepository);
 		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
 
-		final HeadPipeline<InitialElementProducer<File>, CollectorSink<IMonitoringRecord>> pipeline = new HeadPipeline<>();
-		pipeline.setFirstStage(initialElementProducer);
-		pipeline.setLastStage(collector);
-
+		// connect stages
 		this.pipeFactory.create(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false, 1)
 				.connectPorts(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
 
 		this.pipeFactory.create(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false, 1)
 				.connectPorts(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
 
-		return pipeline;
+		return initialElementProducer;
 	}
 
 	public List<IMonitoringRecord> getElementCollection() {
@@ -62,7 +63,6 @@ public class RecordReaderConfiguration extends Configuration {
 The following snippet shows the default code for creating and executing an own analysis:
 ```java
 	Configuration configuration = ... // e.g., new RecordReaderConfiguration();
-	configuration.buildConfiguration();
 
 	final Analysis analysis = new Analysis(configuration);
 	analysis.init();

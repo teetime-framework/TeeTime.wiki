@@ -28,7 +28,7 @@ public class RecordReaderConfiguration extends Configuration {
 	}
 
 	public void buildConfiguration() {
-		HeadPipeline producerPipeline = this.buildProducerPipeline();
+		HeadStage producerPipeline = this.buildProducerPipeline();
 		this.getFiniteProducerStages().add(producerPipeline);
 	}
 

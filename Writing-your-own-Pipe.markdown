@@ -108,10 +108,10 @@ If you have written a new pipe factory, you **need to register** it to the frame
 Create a new file called `pipe-factories.conf`, add it to the classpath, and insert a new line with the pipe factory's fully qualified name.
 An example `pipe-factories.conf` is shown below.
 ```
-teetime.variant.methodcallWithPorts.framework.core.pipe.SingleElementPipeFactory
-teetime.variant.methodcallWithPorts.framework.core.pipe.OrderedGrowableArrayPipeFactory
-teetime.variant.methodcallWithPorts.framework.core.pipe.UnorderedGrowablePipeFactory
-teetime.variant.methodcallWithPorts.framework.core.pipe.SpScPipeFactory
+teetime.framework.pipe.SingleElementPipeFactory
+teetime.framework.pipe.OrderedGrowableArrayPipeFactory
+teetime.framework.pipe.UnorderedGrowablePipeFactory
+teetime.framework.pipe.SpScPipeFactory
 ```
 
 ### Why Do I Need to Provide a Pipe Factory?

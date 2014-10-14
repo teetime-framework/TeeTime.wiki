@@ -15,7 +15,7 @@ The `buildConfiguration()` method builds a producer stage and adds it to the cor
 
 In the example, we create three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
 
-We then use the `PipeFactoryRegistry` singleton instance from `AnalysisConfiguration` to connect them with each other. 
+We then use the `PipeFactoryRegistry` singleton instance from `AnalysisConfiguration` to connect the stages' ports with each other. 
 It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
 
 (*Note*: We plan to abstract from specifing the requirements in the release version 1.1 -  status: October 2014)

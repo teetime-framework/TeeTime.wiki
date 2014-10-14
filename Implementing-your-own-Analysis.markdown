@@ -14,7 +14,7 @@ The `buildConfiguration()` method builds a producer stage and adds it to the cor
 (*Note*: We are currently investigating how to abstract from this technical issue -  status: October 2014)
 
 In the example, we create three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
-We then use the `PipeFactory` singleton instance to connect them with each other. 
+We then use the `PipeFactoryRegistry` singleton instance from `AnalysisConfiguration` to connect them with each other. 
 It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
 
 Here, we require that both pipes should be used only within the same thread (`INTRA`), may have an arbitrary sort behavior (`ARBITRARY`), need not to be dynamically growable in size, and should have an initial size of 1.
@@ -23,7 +23,6 @@ Here, we require that both pipes should be used only within the same thread (`IN
 public class RecordReaderConfiguration extends AnalysisConfiguration {
 
 	private final List<IMonitoringRecord> elementCollection = new LinkedList<IMonitoringRecord>();
-	private final PipeFactory pipeFactory = PipeFactory.INSTANCE;
 
 	public RecordReaderConfiguration() {
 		this.buildConfiguration();
@@ -43,10 +42,10 @@ public class RecordReaderConfiguration extends AnalysisConfiguration {
 		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
 
 		// connect stages
-		this.pipeFactory.getPipeFactory(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false)
+		PIPE_FACTORY_REGISTRY.getPipeFactory(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false)
 				.create(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
 
-		this.pipeFactory.getPipeFactory(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false)
+		PIPE_FACTORY_REGISTRY.getPipeFactory(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false)
 				.create(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
 
 		return initialElementProducer;

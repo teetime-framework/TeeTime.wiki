@@ -2,7 +2,7 @@
 Teetime is a Pipes & Filters framework for Java.
 - It is simple to use.
 - It is simple to extend.
-- It is quiet fast.
+- It is quiet fast (see our performance evaluation).
 - And it is concurrency-aware!
 
 Let's get started by implementing your own Pipes & Filters-based [analysis](Implementing-your-own-Analysis).
@@ -19,3 +19,6 @@ Let's get started by implementing your own Pipes & Filters-based [analysis](Impl
 # Extending the Framework
 - [Writing your own Stage](Writing-your-own-Stage)
 - [Writing your own Pipe](Writing-your-own-Pipe)
+
+# Performance Evaluation
+[Performance Evaluation](Performance-Evaluation)

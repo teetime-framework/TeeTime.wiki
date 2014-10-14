@@ -119,7 +119,7 @@ A pipe factory allows the framework user to define only the requirements on the 
 Consider the following two pipe instantiations:
 ```java
 IPipe pipe = new SpScPipe();
-IPipe pipe = PipeFactory.INSTANCE.create(ThreadCommunication.INTER, PipeOrdering.QUEUE, false, 1);
+IPipe pipe = PipeFactoryRegistry.INSTANCE.create(ThreadCommunication.INTER, PipeOrdering.QUEUE, false, 1);
 ```
 The first line shows a direct instantiation of a particular pipe implementation whose semantics is not obivious.
 It could be thread-safe or thread-unsafe;
@@ -128,7 +128,7 @@ perhaps it could only contain one single element at a time which would lead the 
 
 Thus, we follow another pipe instantiation approach that focus on the qualitative questions we have just asked ourselves for the `SpScPipe` implementation.
 Consider the second line of the example above.
-We now do not instantiate a particular pipe implementation, but invoke the `create` method of the `PipeFactory` singleton instance.
+We now do not instantiate a particular pipe implementation, but invoke the `create` method of the `PipeFactoryRegistry` singleton instance.
 We pass the requirements we have on our desired pipe and get an instance of a registered pipe implementation that conforms to these requirements.
 
 Of course, we now do not know anymore what pipe implementation is chosen, but to be honest we do not want to know at all.

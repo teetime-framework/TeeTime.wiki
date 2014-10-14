@@ -107,7 +107,7 @@ public class SingleElementPipeFactory implements IPipeFactory {
 If you have written a new pipe factory, you **need to register** it to the framework.
 Create a new file called `pipe-factories.conf`, add it to the classpath, and insert a new line with the pipe factory's fully qualified name.
 An example `pipe-factories.conf` is shown below.
-```
+```java
 teetime.framework.pipe.SingleElementPipeFactory
 teetime.framework.pipe.OrderedGrowableArrayPipeFactory
 teetime.framework.pipe.UnorderedGrowablePipeFactory

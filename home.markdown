@@ -1,5 +1,5 @@
 # Introduction
-Teetime is a Pipes & Filters framework for Java.
+TeeTime is a Pipes & Filters framework for Java.
 - It is simple to use.
 - It is simple to extend.
 - It is quiet fast (see our [performance evaluation](#performance-evaluation) below).

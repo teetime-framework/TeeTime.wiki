@@ -24,4 +24,4 @@ Let's get started by implementing your own Pipes & Filters-based [analysis](Impl
 [Performance Evaluation](Performance-Evaluation)
 
 # Contributing to this Project
-[Quality Assurance]
+[Quality Assurance](Quality-Assurance)

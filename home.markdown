@@ -25,3 +25,4 @@ Let's get started by implementing your own Pipes & Filters-based [analysis](Impl
 
 # Contributing to this Project
 1. Adhere to our [Quality Assurance](Quality-Assurance)
+1. Adhere to our [Commit Workflow](Commit-Workflow)

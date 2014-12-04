@@ -1,4 +1,4 @@
-# IntroductionTest
+# Introduction
 TeeTime is a Pipes & Filters framework for Java.
 - It is simple to use.
 - It is simple to extend.

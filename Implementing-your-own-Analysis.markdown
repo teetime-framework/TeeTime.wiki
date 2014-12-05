@@ -8,8 +8,7 @@ A configuration creates and connects the stages you want to execute.
 Consider the following example configuration `RecordReaderConfiguration`. It represents a configuration for an analysis that reads monitoring records from a directory and collects them in a list.
 
 The `buildConfiguration()` method builds a producer stage and adds it as thread.
-
-In the example, we create three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
+The invoked `buildProducerPipeline()` creates three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
 
 We then use the `PipeFactoryRegistry` singleton instance from `AnalysisConfiguration` to connect the stages' ports with each other. 
 It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.

@@ -28,11 +28,11 @@ public class RecordReaderConfiguration extends AnalysisConfiguration {
 	}
 
 	private void buildConfiguration() {
-		IStage producerPipeline = this.buildProducerPipeline();
+		Stage producerPipeline = this.buildProducerPipeline();
 		addThreadableStage(producerPipeline);
 	}
 
-	private IStage buildProducerPipeline() {
+	private Stage buildProducerPipeline() {
 		ClassNameRegistryRepository classNameRegistryRepository = new ClassNameRegistryRepository();
 		File logDir = new File("src/test/data/bookstore-logs");
 		// create stages

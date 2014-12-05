@@ -10,9 +10,7 @@ Consider the following example configuration `RecordReaderConfiguration`. It rep
 The `buildConfiguration()` method builds a producer stage and adds it as thread.
 The invoked `buildProducerPipeline()` creates three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
 
-We then uses the `intraThreadPipeFactory` to create connect the stages' ports with each other. The factory is initialized in the constructor by using the `PipeFactoryRegistry` singleton instance from `AnalysisConfiguration.
-
-It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
+We then uses the `intraThreadPipeFactory` to create connect the stages' ports with each other. The factory is initialized in the constructor by using the `PipeFactoryRegistry` singleton instance from `AnalysisConfiguration. It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
 
 (*Note*: We plan to abstract from specifing the requirements in the release version 1.1 -  status: October 2014)
 

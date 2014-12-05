@@ -78,12 +78,19 @@ Below, we show the pipe factory for the `SingleElementPipe`.
 ```java
 public class SingleElementPipeFactory implements IPipeFactory {
 
+	@Override
+	public <T> IPipe create(final OutputPort<? extends T> sourcePort, final InputPort<T> targetPort) {
+		return this.create(sourcePort, targetPort, 1);
+	}
+
 	/**
-	 * Hint: The capacity for this pipe implementation is ignored
+	 * Hint: The capacity for this pipe implementation is ignored.
+	 * <p>
+	 * {@inheritDoc}
 	 */
 	@Override
-	public IPipe create(final int capacity) {
-		return new SingleElementPipe();
+	public <T> IPipe create(final OutputPort<? extends T> sourcePort, final InputPort<T> targetPort, final int capacity) {
+		return new SingleElementPipe(sourcePort, targetPort);
 	}
 
 	@Override

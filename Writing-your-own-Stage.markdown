@@ -12,7 +12,7 @@ Inherit from `AbstractProducerStage`, if you want to write a stage that does not
 In this way, you get a stage with a pre-initialized producer semantics.
 Moreover, you can access a default output port named `outputPort`.
 **Note:** You need to place a `terminate()` call within your `execute` method to signal the framework when your producer stage has finished its job.
-Example producer stages are `Clock` and `TCPReader`.
+Example producer stages are `Clock` and `InitialElementProducer`.
 
 Inherit from `AbstractStage`, if you want to write a stage that should have neither a pre-initialized semantics nor any default input and output ports.
 An example stage is the `Merger`.

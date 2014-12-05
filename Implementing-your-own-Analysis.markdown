@@ -7,7 +7,7 @@ A configuration creates and connects the stages you want to execute.
 
 Consider the following example configuration `RecordReaderConfiguration`. It represents a configuration for an analysis that reads monitoring records from a directory and collects them in a list.
 
-The `buildConfiguration()` method builds a producer stage and adds it to the corresponding `AnalysisConfiguration`'s stage list (here: by using the `finiteProducerStages` list). A description of the available stage lists can be found in the code as JavaDoc.
+The `buildConfiguration()` method builds a producer stage and adds it to the corresponding `AnalysisConfiguration` as thread.
 
 **It is important to choose the right stage list. Otherwise the analysis does not terminate as expected.**
 

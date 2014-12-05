@@ -7,11 +7,7 @@ A configuration creates and connects the stages you want to execute.
 
 Consider the following example configuration `RecordReaderConfiguration`. It represents a configuration for an analysis that reads monitoring records from a directory and collects them in a list.
 
-The `buildConfiguration()` method builds a producer stage and adds it to the corresponding `AnalysisConfiguration` as thread.
-
-**It is important to choose the right stage list. Otherwise the analysis does not terminate as expected.**
-
-(*Note*: We are currently investigating how to abstract from this technical issue -  status: October 2014)
+The `buildConfiguration()` method builds a producer stage and adds it as thread.
 
 In the example, we create three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
 

@@ -3,21 +3,19 @@
 ## What Base Class Should I Extend?
 When writing an own stage, you should know a few abstract classes that could save you some work.
 
-Inherit from `ConsumerStage`, if you want to write a stage that always needs to consume elements from its input ports to make progress.
+Inherit from `AbstractConsumerStage`, if you want to write a stage that always needs to consume elements from its input ports to make progress.
 In this way, you get a stage with a pre-initialized consumer semantics.
 Moreover, you can access a default input port named `inputPort`.
 Example consumer stages are `Counter`, `Cache`, and `Delay`.
 
-Inherit from `ProducerStage`, if you want to write a stage that does not need to have any input ports.
+Inherit from `AbstractProducerStage`, if you want to write a stage that does not need to have any input ports.
 In this way, you get a stage with a pre-initialized producer semantics.
 Moreover, you can access a default output port named `outputPort`.
+**Note:** You need to place a `terminate()` call within your `execute` method to signal the framework when your producer stage has finished its job.
 Example producer stages are `Clock` and `TCPReader`.
 
 Inherit from `AbstractStage`, if you want to write a stage that should have neither a pre-initialized semantics nor any default input and output ports.
 An example stage is the `Merger`.
-
-**Note** Since the `AbstractStage` has no pre-initialized semantics, you are responsible to define when the stage is reschedulable.
-For more information, refer to `AbstractStage.isReschedulable`.
 
 ## What Code Shall I Write?
 You only need to implement the logics your stage should represent in the `execute()` method.

@@ -25,5 +25,5 @@ Let's get started by implementing your own Pipes & Filters-based [analysis](Impl
 [Performance Evaluation](Performance-Evaluation)
 
 # Contributing to this Project
-1. Adhere to our [Quality Assurance](Quality-Assurance)
+1. Adhere to our [Quality Assurance](quality-assurance)
 1. Adhere to our [Commit Workflow](Commit-Workflow)

@@ -114,6 +114,7 @@ public class SingleElementPipeFactory implements IPipeFactory {
 If you have written a new pipe factory, you **need to register** it to the framework.
 Create a new file called `pipe-factories.conf`, add it to the classpath, and insert a new line with the pipe factory's fully qualified name.
 An example `pipe-factories.conf` is shown below.
+
 ```java
 teetime.framework.pipe.SingleElementPipeFactory
 teetime.framework.pipe.OrderedGrowableArrayPipeFactory
@@ -124,10 +125,12 @@ teetime.framework.pipe.SpScPipeFactory
 ### Why Do I Need to Provide a Pipe Factory?
 A pipe factory allows the framework user to define only the requirements on the pipe he or she wants to create.
 Consider the following two pipe instantiations:
+
 ```java
 IPipe pipe = new SpScPipe();
 IPipe pipe = PipeFactoryRegistry.INSTANCE.create(ThreadCommunication.INTER, PipeOrdering.QUEUE, false, 1);
 ```
+
 The first line shows a direct instantiation of a particular pipe implementation whose semantics is not obivious.
 It could be thread-safe or thread-unsafe;
 it could be ordered like a queue or like a stack;

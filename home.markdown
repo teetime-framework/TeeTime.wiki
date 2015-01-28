@@ -8,22 +8,22 @@ TeeTime is a Pipes & Filters framework for Java.
 
 Let's get started by implementing your own Pipes & Filters-based [analysis](Implementing-your-own-Analysis).
 
-# License
+## License
 [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html)
 
-# Build from Source
+## Build from Source
 [Build from Source](Build-from-Source)
 
-# Implementing your own Analysis
+## Implementing your own Analysis
 [Implementing your own Analysis](Implementing-your-own-Analysis)
 
-# Extending the Framework
+## Extending the Framework
 - [Writing your own Stage](Writing-your-own-Stage)
 - [Writing your own Pipe](Writing-your-own-Pipe)
 
-# Performance Evaluation
+## Performance Evaluation
 [Performance Evaluation](Performance-Evaluation)
 
-# Contributing to this Project
+## Contributing to this Project
 1. Adhere to our [Quality Assurance](quality-assurance)
 1. Adhere to our [Commit Workflow](Commit-Workflow)

@@ -1,3 +1,24 @@
-# Exception Handling
+# Exception Handling in TeeTime
 
 TeeTime introduces a handling mechanism to operate exceptions within the execution of stages.
+For this to work, a Listener will be added to every single created thread. This Listener must extend the provided StageExceptionListener, which makes some tools available to examine the thrown Exception.
+
+## Passing of Exceptions
+
+If you [implement your own Stage](Writing-your-own-Stage) and need Exceptions, you can simply throw a RuntimeException (or subclasses) from the execute() method. 
+
+## Implement your own StageExceptionListener
+
+TeeTime comes with a set of implemented Listeners. Such as:
+
+* LoggerListener: Logs the Exception and continues execution of the thread.
+* IgnoreListener: Ignores the Exception
+* TerminationListener: Logs the Exception and terminate further execution of the thread
+
+If you need different functionality, you can simply implement your own Listener. 
+You need to extend the abstract class StageExceptionListener. This comes with some tools, which you can use.
+One if them is the logger instance. You can use the field logger for debugging purposes.
+Furthermore the terminateExecution method can be used to terminate the execution of the corresponding thread.
+Running this method will first terminate the execution of the thread, send the TerminationSignal to following stages and finally terminate the whole analysis.
+
+Your own Listener needs to implement the method onStageException(Exception e, Stage throwingStage). With e you can examine the thrown Exception and throwingStage contains the exact Stage in which the Exception was thrown. It is relevant if the thread contains more than one stage. Only the throwing Stage will be reported to the Listener.

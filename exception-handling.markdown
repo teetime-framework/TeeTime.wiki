@@ -18,8 +18,8 @@ TeeTime comes with a set of implemented Listeners, such as:
 If you need different functionality, you can simply implement your own listener. 
 You need to extend the abstract class StageExceptionListener. This comes with some tools, which you can use.
 One if them is the logger instance. You can use the field logger for debugging purposes.
-Furthermore the terminateExecution method can be used to terminate the execution of the corresponding thread.
+Furthermore the terminateExecution() method can be used to terminate the execution of the corresponding thread.
 Running this method will first terminate the execution of the thread, send the TerminationSignal to following stages and finally terminate the whole analysis.
 
 Your own Listener needs to implement the method onStageException(Exception e, Stage throwingStage). With e you can examine the thrown Exception and throwingStage contains the exact Stage in which the Exception was thrown.
-It is not relevant if the thread contains more than one stage. Only the throwing Stage will be reported to the Listener.
+It is not relevant if the thread contains more than one stage. Only the throwing Stage will be reported to the listener.

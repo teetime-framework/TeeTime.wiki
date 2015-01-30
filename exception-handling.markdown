@@ -1,11 +1,11 @@
 # Exception Handling in TeeTime
 
-TeeTime introduces a handling mechanism to operate exceptions within the execution of stages.
-For this to work, a Listener will be added to every single created thread. This Listener must extend the provided StageExceptionListener, which makes some tools available to examine the thrown Exception.
+TeeTime introduces a handling mechanism to examine exceptions within the execution of analysis.
+For this to work, a Listener will be added to every single created thread. You can rely on the provided listeners or extend the framework by implementing your own. This page will introduce you to the mechanism and explain how to integrate your own ideas into TeeTime.
 
-## Passing of Exceptions
+## Passing of exceptions
 
-If you [implement your own Stage](Writing-your-own-Stage) and need Exceptions, you can simply throw a RuntimeException (or subclasses) from the execute() method. 
+If you [implement your own Stage](Writing-your-own-Stage) and need Exceptions, you can simply throw a RuntimeException (or subclasses) from the execute() method. All thrown exceptions will be catched and passed to a listener, which monitors all stages within the thread. You do not need to take care of anything else. 
 
 ## Implement your own StageExceptionListener
 

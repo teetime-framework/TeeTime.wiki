@@ -1,7 +1,7 @@
 ```
 This is still in development. Check the snapshot version, if you need this funcionatity
 ```
-
+@all 
 # Exception Handling in TeeTime
 
 TeeTime introduces a handling mechanism to examine exceptions within the execution of analysis.

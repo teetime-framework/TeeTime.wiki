@@ -9,7 +9,7 @@ For this to work, a listener will be added to every single created thread. You c
 
 ## Passing of exceptions
 
-If you [implement your own Stage](Writing-your-own-Stage) and need Exceptions, you can simply throw a RuntimeException (or subclasses) from the execute() method. All thrown exceptions will be catched and passed to a listener, which monitors all stages within the thread. You do not need to take care of anything else. 
+If you [implement your own Stage](Writing-your-own-Stage) and need Exceptions, you can simply throw a RuntimeException (or its subclasses) from the execute() method. All thrown exceptions will be catched and passed to a listener, which monitors all stages within the thread. You do not need to take care of anything else. 
 
 ## Selecting a listener
 

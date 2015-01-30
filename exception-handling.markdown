@@ -21,5 +21,5 @@ One if them is the logger instance. You can use the field logger for debugging p
 Furthermore the terminateExecution method can be used to terminate the execution of the corresponding thread.
 Running this method will first terminate the execution of the thread, send the TerminationSignal to following stages and finally terminate the whole analysis.
 
-Your own Listener needs to implement the method onStageException(Exception e, Stage throwingStage). With e you can examine the thrown Exception and throwingStage contains the exact Stage in which the Exception was thrown. It is relevant if the thread contains more than one stage. Only the throwing Stage will be reported to the Listener.
-There are no restrictions set to your implementation of a Listener.
+Your own Listener needs to implement the method onStageException(Exception e, Stage throwingStage). With e you can examine the thrown Exception and throwingStage contains the exact Stage in which the Exception was thrown.
+It is not relevant if the thread contains more than one stage. Only the throwing Stage will be reported to the Listener.

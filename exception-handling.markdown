@@ -26,4 +26,4 @@ Furthermore it is possible to terminate the thread's execution. More on this lat
 
 Your own listener needs to implement the method onStageException(Exception e, Stage throwingStage). With e you can examine the thrown Exception and throwingStage contains the exact Stage in which the Exception was thrown.
 It is not relevant if the thread contains more than one stage. Only the throwing Stage will be reported to the listener.
-The return value of this method is a boolean. You need to return true, if execution of the thread can be continued, false otherwise. This will lead to a termination of the thread, sending a TerminationSignal to following stages and finally a termination of the whole analysis.
+The return value of this method is a enum. You need to return CONTINUE, if execution of the thread can be continued, TERMINATE otherwise. This will lead to a termination of the thread, sending a TerminationSignal to following stages and finally a termination of the whole analysis.

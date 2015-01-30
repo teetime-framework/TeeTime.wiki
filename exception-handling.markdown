@@ -10,14 +10,13 @@ If you [implement your own Stage](Writing-your-own-Stage) and need Exceptions, y
 ## Selecting a listener
 
 TeeTime uses the IgnoringStageListener as default listener for analysis execution. If you want to use a different listener, you need to specify it within the institution of Analysis. There are different constructors for Analysis, which use the default listener or a specific one. More on this can be found in the documentation.
-
-## Implement your own StageExceptionListener
-
 TeeTime comes with a set of implemented Listeners, such as:
 
 * LoggingStageListener: Logs the exception and continues the execution of the thread.
 * IgnoringStageListener: Simply ignores the exception
 * TerminatingStageListener: Logs the exception and terminates the execution of the thread
+
+## Implement your own StageExceptionListener
 
 If you need different functionality, you can simply implement your own listener. 
 You need to extend the abstract class StageExceptionListener. This comes with some tools, which you can use.

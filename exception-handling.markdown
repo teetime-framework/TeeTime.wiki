@@ -12,7 +12,7 @@ If you [implement your own Stage](Writing-your-own-Stage) and need Exceptions, y
 TeeTime comes with a set of implemented Listeners. Such as:
 
 * LoggerListener: Logs the Exception and continues execution of the thread.
-* IgnoreListener: Ignores the Exception
+* IgnoreListener: Simply ignores the Exception
 * TerminationListener: Logs the Exception and terminate further execution of the thread
 
 If you need different functionality, you can simply implement your own Listener. 

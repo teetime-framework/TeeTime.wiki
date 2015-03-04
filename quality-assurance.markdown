@@ -13,5 +13,6 @@
 ## Tooling
 - FindBugs
 - PMD
+ - Eclipse-Plugin update-site: http://sourceforge.net/projects/pmd/files/pmd-eclipse/update-site/
 - Checkstyle
 - MoreUnit

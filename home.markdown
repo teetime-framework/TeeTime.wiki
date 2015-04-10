@@ -1,10 +1,20 @@
 # Introduction
-TeeTime is a Pipes & Filters framework for Java.
+TeeTime is a Pipe-and-Filter Framework for Java.
 
-- It is simple to use.
-- It is simple to extend.
-- It is quite fast (see our [performance evaluation](#performance-evaluation) below).
-- And it is concurrency-aware!
+It provides support for the *modeling* and the *execution* of P&F architectures.
+In particular, it features...
+
+- many primitive and composite ready-to-use stages
+
+- a type-safety way to develop and connect stages
+
+- no(!) single-threaded overhead
+
+- only a minimal multi-threaded overhead
+
+- threads can be assigned to stages arbitrarily
+
+- and many more...
 
 Let's get started by implementing your own Pipes & Filters-based [analysis](Implementing-your-own-Analysis).
 

@@ -16,7 +16,7 @@ In particular, it features...
 
 - and many more...
 
-Let's get started by implementing your own Pipes & Filters-based [analysis](Implementing-your-own-Analysis).
+Let's get started by implementing your own Pipes-and-Filters-based [analysis](Implementing-your-own-Analysis).
 
 # License
 [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html)

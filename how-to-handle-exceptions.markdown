@@ -52,7 +52,7 @@ Your own listener also needs a factory which creates new instances. For example:
 public class LoggingExceptionListenerFactory implements IExceptionListenerFactory {
 
 	@Override
-	public AbstractExceptionListener create() {
+	public AbstractExceptionListener createInstance() {
 		return new LoggingExceptionListener();
 	}
 

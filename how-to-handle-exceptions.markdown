@@ -43,8 +43,18 @@ TeeTime already comes with 3 different listeners:
 
 You can either use one of this 3 listeners or implement your own by extending AbstractExceptionListener.
 TeeTime creates a new instance of the desired listener for every thread within the analysis, by using a factory.
+
 By default TeeTime uses the IgnoringExceptionListener, but you can select a different one by passing over the corresponding factory in the constructor of the Analysis class.
 
-ListenerFactory...
+Your own listener also needs a factory which creates new instances. For example:
 
-...in Analysis somewhere...
+```Java
+public class LoggingExceptionListenerFactory implements IExceptionListenerFactory {
+
+	@Override
+	public AbstractExceptionListener create() {
+		return new LoggingExceptionListener();
+	}
+
+}
+```

@@ -61,3 +61,4 @@ public class LoggingExceptionListenerFactory implements IExceptionListenerFactor
 
 This is a simple implementation of the IExceptionListenerFactory interface.
 It just creates new instances of the LoggingExceptionListener and returns them to the framework.
+

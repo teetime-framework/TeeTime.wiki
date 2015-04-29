@@ -1,10 +1,10 @@
-# How to handle exceptions
+# How To Handle Exceptions
 
 Running your own analysis can lead to errors or unwanted behavior.
 In those cases, which need to throw an exception, TeeTime provides a reliable mechanism to handle such exceptions.
 Following article explains how to make use of this mechanisms and how to extend it with own handlers.
 
-### Exception throwing
+### Exception Throwing
 
 If you need to throw an exception from your own stage, you can simply throw a RuntimeException or one of its subclasses. This exception will be catched by the framework forwarded to a listener, which decides on further procedures.
 
@@ -19,7 +19,7 @@ class LoggingExceptionListener extends AbstractExceptionListener {
 
 	@Override
 	public FurtherExecution onStageException(final Exception e, final Stage throwingStage) {
-		logger.warn("Exception occurred in " + throwingStage.getId(), e); // send warning
+		logger.warn("Exception occurred in " + throwingStage.getId(), e); // Send warning
 		return FurtherExecution.CONTINUE; // Continue with execution
 	}
 
@@ -33,7 +33,7 @@ The original exception and the stage instance which has thrown it are passed on 
 In our example, we take the provided logger and send a warning message to it.
 Furthermore, we decide to let the analysis continue with its execution. To do so, all we need is to return FurtherExecution.CONTINUE. If the execution should be terminated, we can tell the framework this by returning FurtherExecution.TERMINATE.
 
-### Selecting the desired listener
+### Selecting The Desired Listener
 
 TeeTime already comes with 3 different listeners:
 

@@ -35,6 +35,12 @@ Furthermore, we decide to let the analysis continue with its execution. To do so
 
 ### Selecting the desired listener
 
+TeeTime already provides 3 different listeners:
+
+* IgnoringExceptionListener
+* LoggingExceptionListener
+* TerminatingExceptionListener
+
 ListenerFactory...
 
 ...in Analysis somewhere...

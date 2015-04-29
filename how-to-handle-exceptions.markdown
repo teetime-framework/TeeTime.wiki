@@ -61,3 +61,10 @@ public class LoggingExceptionListenerFactory implements IExceptionListenerFactor
 
 This is a simple implementation of the IExceptionListenerFactory interface.
 It just creates new instances of the LoggingExceptionListener and returns them to the framework.
+
+We can now use it and pass it to the framework, like:
+
+```Java
+AnalysisConfiguration config = new ExampleConfiguration();
+Analysis<ExampleConfiguration> analysis = new Analysis(config, new LoggingExceptionListenerFactory());
+```

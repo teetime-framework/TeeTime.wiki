@@ -10,7 +10,7 @@ If you need to throw an exception from your own stage, you can simply throw a Ru
 
 Once thrown, the exception will be examined by a listener. This listener can examine the exception and decide whether or not the analysis should continue.
 
-To explain how this works, we take a look at the already provided LoggingExceptionListener:
+To explain how this works, we take a look at TeeTime's LoggingExceptionListener:
 
 ```Java
 class LoggingExceptionListener extends AbstractExceptionListener {
@@ -23,3 +23,11 @@ class LoggingExceptionListener extends AbstractExceptionListener {
 
 }
 ```
+
+This listener extends from AbstractExceptionListener, which already provides a logger and a enum type to indicate the further execution strategy.
+Every ExceptionListener needs to implement the onStageException method. This method will be called, if a exception is thrown by a stage.
+The original exception and the stage instance which has thrown it are passed on, to enable a further examination of the whole case.
+In our example, we take the provided logger and send a warning message to it.
+Furthermore, we decide to let the analysis continue with its execution. To do so, all we need is to return FurtherExecution.CONTINUE. If the execution should be terminated, we can tell the framework this by returning FurtherExecution.TERMINATE.
+
+ 

@@ -19,8 +19,8 @@ class LoggingExceptionListener extends AbstractExceptionListener {
 
 	@Override
 	public FurtherExecution onStageException(final Exception e, final Stage throwingStage) {
-		logger.warn("Exception occurred in " + throwingStage.getId(), e);
-		return FurtherExecution.CONTINUE;
+		logger.warn("Exception occurred in " + throwingStage.getId(), e); // send warning
+		return FurtherExecution.CONTINUE; // Continue with execution
 	}
 
 }

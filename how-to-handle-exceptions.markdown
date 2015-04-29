@@ -6,7 +6,7 @@ Following article explains how to make use of this mechanisms and how to extend 
 
 ### Exception throwing
 
-If you need to throw an exception from your own stage, you can simply throw a RuntimeException or one of its subclasses. This exception will be forwarded to a listener, which decides on further procedures.
+If you need to throw an exception from your own stage, you can simply throw a RuntimeException or one of its subclasses. This exception will be catched by the framework forwarded to a listener, which decides on further procedures.
 
 ### The Exception Listener
 
@@ -61,4 +61,3 @@ public class LoggingExceptionListenerFactory implements IExceptionListenerFactor
 
 This is a simple implementation of the IExceptionListenerFactory interface.
 It just creates new instances of the LoggingExceptionListener and returns them to the framework.
-

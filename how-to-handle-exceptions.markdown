@@ -68,3 +68,5 @@ We can now use it and pass it to the framework, like:
 AnalysisConfiguration config = new ExampleConfiguration();
 Analysis<ExampleConfiguration> analysis = new Analysis(config, new LoggingExceptionListenerFactory());
 ```
+
+With these 3 simple steps, you can define your own behavior upon thrown exceptions and use it with TeeTime.

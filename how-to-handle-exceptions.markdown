@@ -33,4 +33,6 @@ The original exception and the stage instance which has thrown it are passed on 
 In our example, we take the provided logger and send a warning message to it.
 Furthermore, we decide to let the analysis continue with its execution. To do so, all we need is to return FurtherExecution.CONTINUE. If the execution should be terminated, we can tell the framework this by returning FurtherExecution.TERMINATE.
 
- 
+### Selecting the desired listener
+
+...in Analysis somewhere...

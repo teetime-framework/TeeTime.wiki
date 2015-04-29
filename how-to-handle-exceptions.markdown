@@ -35,13 +35,19 @@ Furthermore, we decide to let the analysis continue with its execution. To do so
 
 ### Selecting the desired listener
 
-TeeTime already provides 3 different listeners:
+TeeTime already comes with 3 different listeners:
 
 * IgnoringExceptionListener
 
-  test
+  Ignores the exception and does not abort the execution
 * LoggingExceptionListener
+
+  Logs the exception and does not abort the execution
 * TerminatingExceptionListener
+
+  Simply terminates the execution after the first thrown exception
+
+
 
 ListenerFactory...
 

@@ -30,6 +30,7 @@ Let's get started by implementing your own Pipes-and-Filters-based [analysis](Im
 # Extending the Framework
 - [Writing your own Stage](Writing-your-own-Stage)
 - [Writing your own Pipe](Writing-your-own-Pipe)
+- [How to handle Exceptions](how-to-handle-exceptions)
 
 # Performance Evaluation
 [Performance Evaluation](Performance-Evaluation)

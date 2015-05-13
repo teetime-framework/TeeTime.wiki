@@ -1,7 +1,7 @@
 # How to handle Exceptions
 
 Running your own analysis can lead to errors or unwanted behavior.
-In those cases, which need to throw an exception, TeeTime provides a reliable mechanism to handle such exceptions.
+In those cases, which need to throw an exception, TeeTime provides a reliable mechanism to handle such.
 Following article explains how to make use of this mechanisms and how to extend it with own handlers.
 
 ### Exception Throwing
@@ -10,7 +10,7 @@ If you need to throw an exception from your own stage, you can simply throw a Ru
 
 ### The Exception Listener
 
-Once thrown, the exception will be examined by a listener. This listener can examine the exception and decide whether or not the analysis should continue.
+Once thrown, the exception will be examined by a listener. This listener can examine the exception and decide whether or not the analysis should continue to execute.
 
 To explain how this works, we take a look at TeeTime's LoggingExceptionListener:
 
@@ -27,7 +27,7 @@ class LoggingExceptionListener extends AbstractExceptionListener {
 ```
 
 This listener extends from AbstractExceptionListener, which already provides a logger and a enum type to indicate the further execution strategy.
-Every ExceptionListener needs to implement the onStageException method. This method will be called, if a exception is thrown by a stage.
+Every ExceptionListener needs to implement the onStageException method, which will be called, if a exception is thrown by a stage.
 The original exception and the stage instance which has thrown it are passed on to this method, to enable a further examination of the whole case.
 
 In our example, we take the provided logger and send a warning message to it.

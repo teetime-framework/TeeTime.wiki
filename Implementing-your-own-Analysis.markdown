@@ -67,4 +67,4 @@ The following snippet shows the default code for creating and executing an own a
 	}
 ```
 
-The `executeBlocking` method of an `Analysis` starts the analysis and waits for it to finish successfully. Otherwise the method throws an exception containing a non-empty list. This list in turn contains all thrown exceptions of each thread that lead to the prematured termination.
+The `executeBlocking` method of an `Analysis` starts the analysis and waits for it to finish successfully. Otherwise the method throws an exception containing a non-empty list. This list in turn contains the thrown exception of each thread that leads to the prematured termination.

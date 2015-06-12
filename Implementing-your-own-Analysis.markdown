@@ -10,25 +10,23 @@ Consider the following example configuration `RecordReaderConfiguration`. It rep
 The `buildConfiguration()` method builds a producer stage and adds it as thread.
 The invoked `buildProducerPipeline()` creates three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
 
-We then uses the `intraThreadPipeFactory` to create connect the stages' ports with each other. The factory is initialized in the constructor by using the `PipeFactoryRegistry` singleton instance from `AnalysisConfiguration`. It chooses the best matching pipe implementation available for the requirements we pass to its `create` method.
+We then uses the method `connectIntraThreads` to connect the stages' ports with each other.
+This method only connects two stages running in the same thread.
+If you need to connect two stages that are executed by two different thread, use one of the other "connect*" methods available.
 
-(*Note*: We plan to abstract from specifing the requirements in the release version 1.1 -  status: October 2014)
-
-Here, we require that both pipes should be used only within the same thread (`INTRA`), may have an arbitrary sort behavior (`ARBITRARY`), need not to be dynamically growable in size, and should have an initial size of 1.
+(*Note*: We plan to abstract from specifing intra-thread and inter-thread connection in the release version 1.2 - status: June 2015)
 
 ```java
 public class RecordReaderConfiguration extends AnalysisConfiguration {
 
 	private final List<IMonitoringRecord> elementCollection = new LinkedList<IMonitoringRecord>();
-	private final IPipeFactory intraThreadPipeFactory;
 
 	public RecordReaderConfiguration() {
-		intraThreadPipeFactory = PIPE_FACTORY_REGISTRY.getPipeFactory(ThreadCommunication.INTRA, PipeOrdering.ARBITRARY, false);
 		this.buildConfiguration();
 	}
 
 	private void buildConfiguration() {
-		Stage producerPipeline = this.buildProducerPipeline();
+		final Stage producerPipeline = this.buildProducerPipeline();
 		addThreadableStage(producerPipeline);
 	}
 

@@ -60,9 +60,8 @@ The following snippet shows the default code for creating and executing an own a
 	Configuration configuration = ... // e.g., new RecordReaderConfiguration();
 
 	final Analysis analysis = new Analysis(configuration);
-	analysis.init();
-	Collection<Pair<Thread, Throwable>> exceptions = analysis.start();
+	analysis.executeBlocking();
 	// exceptions.size() != 0 if an exception occurs
 ```
 
-The `start` method of an `Analysis` returns an empty list if the analysis has finished successfully. Otherwise it returns a non-empty list containing the thrown exception of each thread that has terminated unexpectedly.
+The `executeBlocking` method of an `Analysis` starts the analysis and waits for it to finish successfully. Otherwise the method throws an exception containing a non-empty list. This list in turn contains all thrown exceptions of each thread that lead to the prematured termination.

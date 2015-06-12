@@ -41,8 +41,8 @@ public class RecordReaderConfiguration extends AnalysisConfiguration {
 		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
 
 		// connect stages
-		intraThreadPipeFactory.create(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
-		intraThreadPipeFactory.create(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
+		connectIntraThreads(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
+		connectIntraThreads(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
 
 		return initialElementProducer;
 	}

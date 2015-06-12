@@ -36,5 +36,5 @@ public final class Counter<T> extends AbstractConsumerStage<T> {
 ## How to Define a State?
 A state is represented by one or more class attributes and corresponding getter and setter methods within the stage.
 
-**Note** Each state attribute must be implemented in a thread-safe way.
+**Note** Each state attribute must be implemented in a thread-safe way if it is shared by multiple threads.
 

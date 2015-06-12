@@ -38,4 +38,3 @@ A state is represented by one or more class attributes and corresponding getter 
 
 **Note** Each state attribute must be implemented in a thread-safe way.
 
-TODO add code of the `Counter` stage

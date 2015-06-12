@@ -6,7 +6,6 @@ When writing an own analysis, i.e., a set of connected stages, you should inheri
 A configuration creates and connects the stages you want to execute.
 
 Consider the following example configuration `RecordReaderConfiguration`. It represents a configuration for an analysis that reads monitoring records from a directory and collects them in a list.
-
 The `buildConfiguration()` method builds a producer stage and adds it as thread.
 The invoked `buildProducerPipeline()` creates three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
 

@@ -37,8 +37,8 @@ Furthermore, we decide to let the analysis continue with its execution. To do so
 
 TeeTime already comes with 3 different listeners:
 
-* IgnoringExceptionListener (default in <= 1.1.2): Ignores the exception and does not abort the execution
-* LoggingExceptionListener (default in > 1.1.2): Logs the exception and does not abort the execution
+* IgnoringExceptionListener (default in 1.x): Ignores the exception and does not abort the execution
+* LoggingExceptionListener (default in 2.x): Logs the exception and does not abort the execution
 * TerminatingExceptionListener: Terminates the analysis after the first thrown exception
 
 You can either use one of this 3 listeners or implement your own by extending AbstractExceptionListener.

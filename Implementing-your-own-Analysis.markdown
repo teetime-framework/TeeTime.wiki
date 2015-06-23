@@ -13,7 +13,7 @@ We then uses the method `connectIntraThreads` to connect the stages' ports with 
 This method only connects two stages running in the same thread.
 If you need to connect two stages that are executed by two different threads, use one of the other "connect*" methods available.
 
-(*Note*: We plan to abstract from specifing intra-thread and inter-thread connection in the release version 1.2 - status: June 2015)
+(*Note*: We plan to abstract from specifing intra-thread and inter-thread connection in the release version 2.0 - status: June 2015)
 
 ```java
 public class RecordReaderConfiguration extends AnalysisConfiguration {

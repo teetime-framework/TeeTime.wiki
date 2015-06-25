@@ -1,5 +1,5 @@
 ### Ready-to-use Stages
-| picture | stage | ports | class | description |
+| picture | stage name | input/output signature | fully qualified class name | description |
 | --- | --- | --- | --- | --- |
 | TODO   | Distributor | 1:n | teetime.stage.basic.distributor.Distributor | TODO |
 | TODO   | Merger | n:1 | teetime.stage.basic.merger.Merger | TODO |
@@ -9,7 +9,7 @@
 
 
 
-### Abstract Stages for Development
+### Ready-to-extend Stages
 | picture | stage | ports | class | description |
 | --- | --- | --- | --- | --- |
 | TODO   | transformation | 1<I>:1<O> | teetime.stage.basic.AbstractTransformation<I, O> | TODO |

@@ -21,12 +21,14 @@ Let's get started by implementing your own Pipes-and-Filters-based [analysis](Im
 # License
 [Apache License, Version 2.0](http://www.apache.org/licenses/LICENSE-2.0.html)
 
-# For Pipeline Builders
+# Using the Framework
+
+## For Pipeline Builders
 - [Implementing your own Analysis](Implementing-your-own-Analysis)
 - [Ready-to-use Stages](Ready-to-use-Stages)
 - [How to handle Exceptions](how-to-handle-exceptions)
 
-# For Stage Developers
+## For Stage Developers
 - [Ready-to-extend Stages](Ready-to-extend-Stages)
 - [Writing your own Stage](Writing-your-own-Stage)
 

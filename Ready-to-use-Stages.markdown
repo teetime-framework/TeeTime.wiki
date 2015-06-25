@@ -15,4 +15,4 @@
 | TODO   | FileExtensionSwitch | 1<File>:n<File> | 1:1 | teetime.stage.FileExtensionSwitch | TODO |
 
 ---
-__* per single execution of the stage
+__ * per single execution of the stage

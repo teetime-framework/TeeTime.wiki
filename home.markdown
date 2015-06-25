@@ -27,7 +27,7 @@ Let's get started by implementing your own Pipes-and-Filters-based [analysis](Im
 # Implementing your own Analysis
 - [Implementing your own Analysis](Implementing-your-own-Analysis)
 - [Ready-to-use Stages](Ready-to-use-Stages)
-- [Ready-to-extend Stages](Ready--to-extend-Stages)
+- [Ready-to-extend Stages](Ready---to-extend-Stages)
 - [Available Predefined Stages](Available-Predefined-Stages)
 - [Writing your own Stage](Writing-your-own-Stage)
 - [How to handle Exceptions](how-to-handle-exceptions)

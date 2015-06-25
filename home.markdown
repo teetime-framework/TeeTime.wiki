@@ -23,12 +23,12 @@ Let's get started by implementing your own Pipes-and-Filters-based [analysis](Im
 
 # Using the Framework
 
-## For Pipeline Builders
+### For Pipeline Builders
 - [Implementing your own Analysis](Implementing-your-own-Analysis)
 - [Ready-to-use Stages](Ready-to-use-Stages)
 - [How to handle Exceptions](how-to-handle-exceptions)
 
-## For Stage Developers
+### For Stage Developers
 - [Ready-to-extend Stages](Ready-to-extend-Stages)
 - [Writing your own Stage](Writing-your-own-Stage)
 

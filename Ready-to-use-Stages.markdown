@@ -1,4 +1,4 @@
-| picture | stage name | input/output signature | consume/produce signature | fully qualified class name | description |
+| picture | stage name | input/output signature | consume/produce signature* | fully qualified class name | description |
 | --- | --- | --- | --- | --- | --- |
 | TODO   | Distributor | 1:n | 1:1 | teetime.stage.basic.distributor.Distributor | TODO |
 | TODO   | Merger | n:1 | 1:1 | teetime.stage.basic.merger.Merger | TODO |
@@ -14,3 +14,5 @@
 | TODO   | Directory2FilesFilter | 1<File>:1<File> | 1:n | teetime.stage.io.Directory2FilesFilter | TODO |
 | TODO   | FileExtensionSwitch | 1<File>:n<File> | 1:1 | teetime.stage.FileExtensionSwitch | TODO |
 
+---
+** * per single execution of the stage

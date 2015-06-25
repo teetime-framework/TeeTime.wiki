@@ -14,5 +14,6 @@
 - FindBugs
 - PMD
  - Eclipse-Plugin update-site: http://sourceforge.net/projects/pmd/files/pmd-eclipse/update-site/
+ - [Writing own PMD rules](Writing-own-PMD-rules)
 - Checkstyle
 - MoreUnit

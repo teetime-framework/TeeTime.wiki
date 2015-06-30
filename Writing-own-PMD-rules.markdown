@@ -1,7 +1,7 @@
 ## Howto write an own PMD rule?
 
 - Create a new class that extends the PMD class ``AbstractJavaRule``
- (see PMD documentation)[http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Write_a_rule_class]
+ [see PMD documentation](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Write_a_rule_class)
 - Add your class to a custom ruleset xml file
 - Register your ruleset by a custom name
 

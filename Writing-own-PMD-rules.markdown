@@ -1,9 +1,39 @@
 ## Howto write an own PMD rule?
 
-- Create a new class that extends the PMD class ``AbstractJavaRule``
+1. Create a new class (called **rule** in the following) that extends the PMD class ``AbstractJavaRule``
  ([see PMD documentation](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Write_a_rule_class))
-- Add your class to a custom ruleset xml file
-- Register your ruleset by a custom name
+ 1. Override the ``visit`` methods which represent the Java syntax elements you want to analyze.
+ 1. Use the ``addViolation()`` methods within the ``visit`` methods to indicate a violation of your rule.
+ 1. Use the ``definePropertyDescriptor()`` method in the constructor to define a configuration parameter for your rule. Use the ``getProperty()`` method to read a configuration parameter within the ``visit`` method.
+1. Add your rule to a custom ruleset xml file ([see PMD documentation](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Put_the_WhileLoopsMustUseBracesRule_rule_in_a_ruleset_file))
+**Example ruleset file:**
+```xml
+<?xml version="1.0"?>
+<ruleset name="chw's custom rules" xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 http://pmd.sourceforge.net/ruleset_2_0_0.xsd">
+
+	<description>Christian Wulf's custom rules</description>
+
+	<rule class="de.chw.MissingPluralVariableName" name="MissingPluralVariableName" 
+		message="The variable {0} is not named in plural although its type {1} represents a collection.">
+		<description>
+			A variable that represents a collection (incl. set and list) should be named in plural form.
+		</description>
+		
+		<priority>1</priority>
+
+		<example>
+<![CDATA[
+    List<Stage> stages;
+    Collection<String> words;
+]]>
+		</example>
+	</rule>
+
+</ruleset>
+```
+1. Register your ruleset by a custom name
 
 TODO
 

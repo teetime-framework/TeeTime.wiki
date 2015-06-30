@@ -1,11 +1,11 @@
-## Howto write an own PMD rule?
+## How to write an own PMD rule?
 
 1. Create a new class (called **rule** in the following) that extends the PMD class ``AbstractJavaRule``
  ([see PMD documentation: How to write a rule class?](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Write_a_rule_class))
  1. Override the ``visit`` methods which represent the Java syntax elements you want to analyze.
  1. Use the ``addViolation()`` methods within the ``visit`` methods to indicate a violation of your rule.
  1. Use the ``definePropertyDescriptor()`` method in the constructor to define a configuration parameter for your rule. Use the ``getProperty()`` method to read a configuration parameter within the ``visit`` method.
-1. Add your rule to a custom ruleset xml file ([see PMD documentation: How to write a PMD rule?](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Put_the_WhileLoopsMustUseBracesRule_rule_in_a_ruleset_file))
+1. Add your rule to a custom ruleset xml file ([see PMD documentation: How to write a PMD rule?](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Put_the_WhileLoopsMustUseBracesRule_rule_in_a_ruleset_file)). Let us assume it is stored in ``a/b/c/my-ruleset.xml``.
 
 **Example ruleset file:**
 ```xml
@@ -38,17 +38,15 @@
 1. Now, you can include your ruleset archive into an arbitrary project ruleset file by inserting the following line:
 
 ```xml
-<rule ref="rulesets/chw/basic.xml" />
+<rule ref="a/b/c/my-ruleset.xml" />
 ```
 
-TODO
-
-## Howto let the PMD Eclipse plugin recognize your own rule?
+## How to let the PMD Eclipse plugin recognize your own rule?
 
 Short answer: Build an Eclipse fragment plugin for the PMD Eclipse plugin
 
 TODO
 
-## Howto check your own PMD rule via Maven
+## How to check your own PMD rule via Maven
 
 TODO

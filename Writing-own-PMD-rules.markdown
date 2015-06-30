@@ -36,6 +36,7 @@
 ```
 1. Package your compiled rule and the ruleset file (into an archive file, e.g., zip or jar).
 1. Now, you can include your ruleset archive into an arbitrary project ruleset file by inserting the following line:
+
 ```xml
 <rule ref="rulesets/chw/basic.xml" />
 ```

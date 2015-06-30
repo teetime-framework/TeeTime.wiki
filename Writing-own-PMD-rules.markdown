@@ -45,6 +45,11 @@
 
 Short answer: Build an Eclipse fragment plugin for the PMD Eclipse plugin (see [this link](http://www.eclipsezone.com/articles/pmd/#javarules)).
 
+The most important paragraphs are:
+1. Creating the plugin fragment in Eclipse
+1. Packaging and distributing the new rule
+1. Installing the new rule
+
 ## How to check your own PMD rule via Maven
 
 1. Add the ``maven-pmd-plugin`` as plugin to your ``pom.xml``.

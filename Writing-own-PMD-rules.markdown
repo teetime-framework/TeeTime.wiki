@@ -49,4 +49,45 @@ TODO
 
 ## How to check your own PMD rule via Maven
 
+1. Add the ``maven-pmd-plugin`` as plugin to your ``pom.xml``.
+1. Add (your own) custom ruleset archives as dependencies.
+1. Add your project-specific ruleset in ``<configuration><rulesets>...``.
+1. Define what goals should be executed in which phases in ``<executions>...``.
+
+**Example excerpt of a ``pom.xml``:**
+```xml
+<plugin>
+	<groupId>org.apache.maven.plugins</groupId>
+	<artifactId>maven-pmd-plugin</artifactId>
+	<version>3.4</version>
+	<dependencies>
+		<dependency>
+			<groupId>de.chw</groupId>
+			<artifactId>pmd.ruleset</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+			<scope>system</scope>
+			<systemPath>${project.basedir}/conf/quality-config/pmd/CustomPmdRules_1.0.0.201505130542.jar</systemPath>
+		</dependency>
+	</dependencies>
+	<configuration>
+		<rulesets>
+			<ruleset>${project.basedir}/conf/quality-config/pmd-ruleset.xml</ruleset>
+		</rulesets>
+		<linkXref>true</linkXref>
+		<includeTests>true</includeTests>
+		<targetJdk>${java.version}</targetJdk>
+		<failOnViolation>true</failOnViolation>
+	</configuration>
+	<executions>
+		<execution>
+			<phase>test</phase>
+			<goals>
+				<goal>pmd</goal>
+				<goal>cpd</goal>
+			</goals>
+		</execution>
+	</executions>
+</plugin>
+```
+
 TODO

@@ -43,7 +43,7 @@
 
 ## How to let the PMD Eclipse plugin recognize your own rule?
 
-Short answer: Build an Eclipse fragment plugin for the PMD Eclipse plugin
+Short answer: Build an Eclipse fragment plugin for the PMD Eclipse plugin (see [this link](http://www.eclipsezone.com/articles/pmd/#javarules)).
 
 TODO
 

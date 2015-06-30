@@ -45,8 +45,6 @@
 
 Short answer: Build an Eclipse fragment plugin for the PMD Eclipse plugin (see [this link](http://www.eclipsezone.com/articles/pmd/#javarules)).
 
-TODO
-
 ## How to check your own PMD rule via Maven
 
 1. Add the ``maven-pmd-plugin`` as plugin to your ``pom.xml``.
@@ -89,5 +87,3 @@ TODO
 	</executions>
 </plugin>
 ```
-
-TODO

@@ -45,7 +45,7 @@
 
 Short answer: Build an Eclipse fragment plugin for the PMD Eclipse plugin (see [this link](http://www.eclipsezone.com/articles/pmd/#javarules)).
 
-The most important paragraphs are:
+The most important paragraphs of [the link](http://www.eclipsezone.com/articles/pmd/#javarules) are:
 1. Creating the plugin fragment in Eclipse
 1. Packaging and distributing the new rule
 1. Installing the new rule

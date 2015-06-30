@@ -50,7 +50,7 @@ TODO
 ## How to check your own PMD rule via Maven
 
 1. Add the ``maven-pmd-plugin`` as plugin to your ``pom.xml``.
-1. Add (your own) custom ruleset archives in ``<dependencies>`` **of the plugin**.
+1. Add (your own) custom ruleset archives as a ``<dependency>`` **of the plugin**.
 1. Add your project-specific ruleset in ``<configuration><rulesets>...``.
 1. Define what goals should be executed in which phases in ``<executions>...``.
 

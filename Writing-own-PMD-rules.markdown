@@ -1,11 +1,11 @@
 ## Howto write an own PMD rule?
 
 1. Create a new class (called **rule** in the following) that extends the PMD class ``AbstractJavaRule``
- ([see PMD documentation](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Write_a_rule_class))
+ ([see PMD documentation: How to write a rule class?](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Write_a_rule_class))
  1. Override the ``visit`` methods which represent the Java syntax elements you want to analyze.
  1. Use the ``addViolation()`` methods within the ``visit`` methods to indicate a violation of your rule.
  1. Use the ``definePropertyDescriptor()`` method in the constructor to define a configuration parameter for your rule. Use the ``getProperty()`` method to read a configuration parameter within the ``visit`` method.
-1. Add your rule to a custom ruleset xml file ([see PMD documentation](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Put_the_WhileLoopsMustUseBracesRule_rule_in_a_ruleset_file))
+1. Add your rule to a custom ruleset xml file ([see PMD documentation: How to write a PMD rule?](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Put_the_WhileLoopsMustUseBracesRule_rule_in_a_ruleset_file))
 
 **Example ruleset file:**
 ```xml
@@ -34,8 +34,11 @@
 
 </ruleset>
 ```
-
-3. Register your ruleset by a custom name
+1. Package your compiled rule and the ruleset file (into an archive file, e.g., zip or jar).
+1. Now, you can include your ruleset archive into an arbitrary project ruleset file by inserting the following line:
+```xml
+<rule ref="rulesets/chw/basic.xml" />
+```
 
 TODO
 

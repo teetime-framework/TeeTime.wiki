@@ -6,7 +6,6 @@
  1. Use the ``addViolation()`` methods within the ``visit`` methods to indicate a violation of your rule.
  1. Use the ``definePropertyDescriptor()`` method in the constructor to define a configuration parameter for your rule. Use the ``getProperty()`` method to read a configuration parameter within the ``visit`` method.
 1. Add your rule to a custom ruleset xml file ([see PMD documentation](http://pmd.sourceforge.net/pmd-5.3.2/customizing/howtowritearule.html#Put_the_WhileLoopsMustUseBracesRule_rule_in_a_ruleset_file))
-
 **Example ruleset file:**
 ```xml
 <?xml version="1.0"?>

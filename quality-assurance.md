@@ -9,6 +9,7 @@
 - Use a comment starting with
  - *TODO* to document an unfinished task
  - *BETTER* to document an unfinished refactoring or performance improvement task
+- Solve red-flagged PMD issues
 
 ## Tooling
 - FindBugs

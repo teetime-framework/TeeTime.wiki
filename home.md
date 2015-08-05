@@ -26,6 +26,7 @@ Let's get started by implementing your own Pipes-and-Filters-based [analysis](Im
 ### For Pipeline Builders
 - [Implementing your own P&F architecture](Implementing-your-own-Analysis)
 - [Ready-to-use Stages](Ready-to-use-Stages)
+- [Exploit Parallelism](Exploit-Parallelism)
 - [How to handle Exceptions](how-to-handle-exceptions)
 
 ### For Stage Developers

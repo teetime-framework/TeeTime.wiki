@@ -53,4 +53,4 @@ The following snippet shows the default code for creating and running an own exe
 	execution.executeBlocking();
 ```
 
-The `executeBlocking` method of an `Execution` starts the analysis and waits for it to finish successfully.
+The `executeBlocking` method of an `Execution` starts the execution and waits for it to finish successfully.

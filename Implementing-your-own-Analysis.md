@@ -1,35 +1,25 @@
-# Implementing an Analysis
-The implementation of an analysis is divided into its configuration and its execution.
+# Implementing an own Architecture 
+The implementation of an Architecture is divided into its configuration and its execution.
 
-## Configuring an Analysis
-When writing an own analysis, i.e., a set of connected stages, you should inherit from `AnalysisConfiguration` to save you some work.
+## Configuring the Architecture
+When writing an own Architecture, i.e., a set of connected stages, you should inherit from `Configuration` to save you some work.
 A configuration creates and connects the stages you want to execute.
 
 Consider the following example configuration `RecordReaderConfiguration`. It represents a configuration for an analysis that reads monitoring records from a directory and collects them in a list.
-The `buildConfiguration()` method builds a producer stage and adds it as thread.
 The invoked `buildProducerPipeline()` creates three stages, namely an instance of `InitialElementProducer`, `Dir2RecordsFilter` and `CollectorSink`. 
 
-We then uses the method `connectIntraThreads` to connect the stages' ports with each other.
-This method only connects two stages running in the same thread.
-If you need to connect two stages that are executed by two different threads, use one of the other "connect*" methods available.
-
-(*Note*: We plan to abstract from specifing intra-thread and inter-thread connection in the release version 2.0 - status: June 2015)
+We then uses the method `connectPorts` to connect the stages' ports with each other.
 
 ```java
-public class RecordReaderConfiguration extends AnalysisConfiguration {
+public class RecordReaderConfiguration extends Configuration {
 
 	private final List<IMonitoringRecord> elementCollection = new LinkedList<IMonitoringRecord>();
 
 	public RecordReaderConfiguration() {
-		this.buildConfiguration();
+		this.buildProducerPipeline();
 	}
 
-	private void buildConfiguration() {
-		final Stage producerPipeline = this.buildProducerPipeline();
-		addThreadableStage(producerPipeline);
-	}
-
-	private Stage buildProducerPipeline() {
+	private void buildProducerPipeline() {
 		ClassNameRegistryRepository classNameRegistryRepository = new ClassNameRegistryRepository();
 		File logDir = new File("src/test/data/bookstore-logs");
 		// create stages
@@ -38,10 +28,9 @@ public class RecordReaderConfiguration extends AnalysisConfiguration {
 		CollectorSink<IMonitoringRecord> collector = new CollectorSink<IMonitoringRecord>(this.elementCollection);
 
 		// connect stages
-		connectIntraThreads(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
-		connectIntraThreads(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
+		connectPorts(initialElementProducer.getOutputPort(), dir2RecordsFilter.getInputPort());
+		connectPorts(dir2RecordsFilter.getOutputPort(), collector.getInputPort());
 
-		return initialElementProducer;
 	}
 
 	public List<IMonitoringRecord> getElementCollection() {

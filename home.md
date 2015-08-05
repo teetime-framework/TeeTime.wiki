@@ -24,7 +24,7 @@ Let's get started by implementing your own Pipes-and-Filters-based [analysis](Im
 # Using the Framework
 
 ### For Pipeline Builders
-- [Implementing your own P&F architecture](Implementing-your-own-Analysis)
+- [Implementing your own P&F architecture](Implementing-your-own-Analysis.html)
 - [Ready-to-use Stages](Ready-to-use-Stages)
 - [How to handle Exceptions](how-to-handle-exceptions)
 

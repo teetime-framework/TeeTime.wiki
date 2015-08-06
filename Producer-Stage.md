@@ -42,3 +42,6 @@ This can be achieved by running a check while starting the stage.
 For this, we override the method ``onStarting`` and add a null check to it.
 This method will be called once by the framework before it executes the stage for the first time.
 You also need to make sure that the super method is also called.
+
+Finally, we want to terminate the stage.
+Calling the method ``terminate`` will do so and additionally send a signal to all ongoing stages to terminate.

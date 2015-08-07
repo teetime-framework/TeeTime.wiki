@@ -3,23 +3,21 @@ For example, consider the `InstanceOfFilter` below. It relays the element from i
 ```java
 public class InstanceOfFilter<I, O> extends AbstractConsumerStage<I> {
 
-	private final OutputPort<O> outputPort = this.createOutputPort();
+	private final OutputPort<O> matchingOutputPort = this.createOutputPort();
+  private final OutputPort<I> defaultOutputPort = this.createOutputPort();
 
-	private Class<O> type;
+	private final Class<O> type;
 
 	public InstanceOfFilter(final Class<O> type) {
 		this.type = type;
 	}
 
-	@SuppressWarnings("unchecked")
 	@Override
 	protected void execute(final I element) {
 		if (this.type.isInstance(element)) {
-			this.outputPort.send((O) element);
-		} else { // swallow up the element
-			if (this.logger.isDebugEnabled()) {
-				this.logger.info("element is not an instance of " + this.type.getName() + ", but of " + element.getClass());
-			}
+			this.matchingOutputPort.send((O) element);
+		} else {
+			this.defaultOutputPort.send((I) element);
 		}
 	}
 
@@ -27,12 +25,12 @@ public class InstanceOfFilter<I, O> extends AbstractConsumerStage<I> {
 		return this.type;
 	}
 
-	public void setType(final Class<O> type) {
-		this.type = type;
+	public OutputPort<O> getMatchingOutputPort() {
+		return this.matchingOutputPort;
 	}
 
-	public OutputPort<O> getOutputPort() {
-		return this.outputPort;
+  public OutputPort<O> getDefaultOutputPort() {
+		return this.defaultOutputPort;
 	}
 
 }

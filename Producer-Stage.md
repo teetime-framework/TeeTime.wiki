@@ -1,12 +1,6 @@
-The following code shows a simple ProducerStage. It takes a list of elements are sends them to the ongoing stage.
+The following code shows a simple producer stage. It takes a list of elements are sends them to the ongoing stage.
 
 ```java
-package teetime.stage;
-
-import java.util.Arrays;
-
-import teetime.framework.AbstractProducerStage;
-
 public final class InitialElementProducer<T> extends AbstractProducerStage<T> {
 
 	private Iterable<T> elements;

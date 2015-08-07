@@ -21,3 +21,9 @@ An example stage is the `Merger`. -->
 You only need to implement the logics your stage should represent in the `execute()` method.
 If you need an input or an output port, declare it as class attribute by using the `createInputPort()` and `createOutputPort()` methods.
 If your stage should have an internal state, follow these [instructions](writing-a-stage-with-a-state).
+
+The following examples will give you a short insight on how stages can be implemented:
+
+- [A simple producer stage](Producer-Stage)
+- [A simple consumer stage](Consumer-Stage)
+- [A consumer with multiple output ports](Multiple-OutputPorts)

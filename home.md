@@ -30,8 +30,8 @@ Let's get started by implementing your own Pipes-and-Filters-based [analysis](Im
 - [How to handle Exceptions](how-to-handle-exceptions)
 
 ### For Stage Developers
-- [Ready-to-extend Stages](Ready-to-extend-Stages)
 - [Writing your own Stage](Writing-your-own-Stage)
+- [Ready-to-extend Stages](Ready-to-extend-Stages)
 
 # Performance Evaluation
 [Performance Evaluation](Performance-Evaluation)
